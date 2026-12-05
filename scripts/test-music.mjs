@@ -1,0 +1,24 @@
+import { chromium } from "playwright";
+const base = process.argv[2] || "http://localhost:3210";
+const browser = await chromium.launch({ args: ["--autoplay-policy=no-user-gesture-required"] });
+const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+const page = await ctx.newPage();
+await page.goto(base + "/", { waitUntil: "domcontentloaded" });
+await page.evaluate(async () => {
+  await fetch("/api/auth/login", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ password: "20041028" }) });
+});
+await page.goto(base + "/park", { waitUntil: "domcontentloaded" });
+await page.waitForTimeout(2500);
+const a = await page.evaluate(() => { const el = window.__bgm; return el ? { t: el.currentTime, paused: el.paused, src: el.src.slice(-24) } : null; });
+console.log("园区:", JSON.stringify(a));
+await page.goto(base + "/park/sky", { waitUntil: "domcontentloaded" });
+await page.waitForTimeout(2500);
+const b = await page.evaluate(() => { const el = window.__bgm; return el ? { t: el.currentTime, paused: el.paused } : null; });
+console.log("云上乐园:", JSON.stringify(b));
+await page.goto(base + "/park/ferris", { waitUntil: "domcontentloaded" });
+await page.waitForTimeout(2000);
+const c = await page.evaluate(() => { const el = window.__bgm; return el ? { t: el.currentTime, paused: el.paused } : null; });
+console.log("摩天轮:", JSON.stringify(c));
+const ok = b && c && !b.paused && !c.paused && c.t > a.t;
+console.log(ok ? "PASS 音乐连续播放，没有重头开始" : "FAIL 音乐被打断");
+await browser.close();
