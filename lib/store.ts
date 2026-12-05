@@ -13,6 +13,8 @@ const DATA_DIR = path.join(process.cwd(), "data");
 const DATA_FILE = path.join(DATA_DIR, "store.json");
 
 let cache: SiteData | null = null;
+let cacheAt = 0;
+const CACHE_TTL = 2000; /* 毫秒：超过就重新读，保证后台改完前端很快能看到 */
 let queue: Promise<unknown> = Promise.resolve();
 
 function clone<T>(v: T): T {
@@ -93,8 +95,10 @@ export function storeBackend() {
 }
 
 export async function getData(): Promise<SiteData> {
-  if (cache) return cache;
+  const fresh = Date.now() - cacheAt < CACHE_TTL;
+  if (cache && fresh) return cache;
   cache = supabaseConfigured() ? await readSupabase() : await readLocal();
+  cacheAt = Date.now();
   return cache;
 }
 
@@ -111,6 +115,7 @@ export function updateData(
     if (supabaseConfigured()) await writeSupabase(draft);
     else await writeLocal(draft);
     cache = draft;
+    cacheAt = Date.now();
     return draft;
   };
   queue = queue.then(run, run);
@@ -119,4 +124,5 @@ export function updateData(
 
 export function invalidateCache() {
   cache = null;
+  cacheAt = 0;
 }
