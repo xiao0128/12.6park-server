@@ -5,7 +5,13 @@ import { IS_STATIC } from "@/lib/static";
 import { useEffect, useState } from "react";
 import type { Letter } from "@/lib/types";
 
-export default function MailboxClient({ letters }: { letters: Letter[] }) {
+export default function MailboxClient({
+  letters,
+  fromHer = [],
+}: {
+  letters: Letter[];
+  fromHer?: Letter[];
+}) {
   const [content, setContent] = useState("");
   const [name, setName] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
@@ -142,6 +148,34 @@ export default function MailboxClient({ letters }: { letters: Letter[] }) {
           ) : null}
         </div>
       </section>
+
+      {fromHer.length ? (
+        <section className="mail-letters mail-letters--in">
+          <div className="zone-section__head">
+            <h2 className="zone-section__title">信箱里收到的新信</h2>
+            <span className="zone-section__note">{fromHer.length} 封 · 大家写来的</span>
+          </div>
+          <div className="mail-stack">
+            {fromHer.map((l, i) => (
+              <article className="letter is-open" key={l.id} style={{ ["--i" as string]: i }}>
+                <div className="letter__head" style={{ cursor: "default" }}>
+                  <span className="letter__left">
+                    <span className="letter__date">{dateOf(l.created_at)}</span>
+                    <span className="letter__preview">
+                      {l.author_label ? `${l.author_label} 写：` : "匿名写："}
+                      {l.content.slice(0, 20)}
+                      {l.content.length > 20 ? "…" : ""}
+                    </span>
+                  </span>
+                </div>
+                <div className="letter__body">
+                  <p className="letter__text">{l.content}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       <section className="mail-form">
         <div className="mail-form__head">

@@ -398,7 +398,7 @@ export default function AdminPanel({ data }: { data: SiteData }) {
       <header className="admin-bar">
         <div className="admin-bar__left">
           <span className="admin-bar__dot" />
-          <strong>游乐园管理室</strong>
+          <strong>游乐园管理室 <em className="admin-ver">后台 v2 · 实时同步</em></strong>
           <span className="admin-bar__hint">改动会写进本机数据文件</span>
         </div>
         <div className="admin-bar__right">
