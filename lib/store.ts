@@ -97,7 +97,17 @@ export function storeBackend() {
 export async function getData(): Promise<SiteData> {
   const fresh = Date.now() - cacheAt < CACHE_TTL;
   if (cache && fresh) return cache;
-  cache = supabaseConfigured() ? await readSupabase() : await readLocal();
+  if (supabaseConfigured()) {
+    try {
+      cache = await readSupabase();
+    } catch (e) {
+      /* 构建期或网络异常时兜底到本地数据，避免整站构建失败 */
+      console.warn("Supabase 读取失败，先用本地数据兜底：", e instanceof Error ? e.message : e);
+      cache = await readLocal();
+    }
+  } else {
+    cache = await readLocal();
+  }
   cacheAt = Date.now();
   return cache;
 }
