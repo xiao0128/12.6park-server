@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 430" width="380" height="430" role="img" aria-label="小蜜蜂">
+  <defs>
+    <radialGradient id="bHead" cx="0.4" cy="0.28" r="0.76">
+      <stop offset="0" stop-color="#FFEC9C"/>
+      <stop offset="0.6" stop-color="#FFD447"/>
+      <stop offset="1" stop-color="#F5B71F"/>
+    </radialGradient>
+    <radialGradient id="bBody" cx="0.42" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#FFE37A"/>
+      <stop offset="0.6" stop-color="#FFCC33"/>
+      <stop offset="1" stop-color="#F0AC1D"/>
+    </radialGradient>
+    <radialGradient id="bWing" cx="0.4" cy="0.35" r="0.72">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="0.62" stop-color="#DFF0FB" stop-opacity="0.62"/>
+      <stop offset="1" stop-color="#C6E1F4" stop-opacity="0.32"/>
+    </radialGradient>
+    <radialGradient id="bCheek" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#F98A80" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#F98A80" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bBasket" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#EFD3A8"/>
+      <stop offset="1" stop-color="#C9A268"/>
+    </linearGradient>
+    <clipPath id="bBodyClip">
+      <ellipse cx="196" cy="300" rx="86" ry="78"/>
+    </clipPath>
+  </defs>
+
+  <!-- 影子 -->
+  <ellipse cx="196" cy="412" rx="86" ry="12" fill="#C9A88C" opacity="0.16"/>
+
+  <!-- 翅膀 -->
+  <g>
+    <ellipse cx="96" cy="214" rx="76" ry="42" transform="rotate(-24 96 214)" fill="url(#bWing)" stroke="#BFDCF0" stroke-width="2.4"/>
+    <ellipse cx="300" cy="214" rx="76" ry="42" transform="rotate(24 300 214)" fill="url(#bWing)" stroke="#BFDCF0" stroke-width="2.4"/>
+    <g stroke="#CFE6F5" stroke-width="1.6" fill="none" opacity="0.8">
+      <path d="M46 190c22 4 44 12 62 22"/>
+      <path d="M58 224c20 2 40 8 56 16"/>
+      <path d="M334 190c-22 4-44 12-62 22"/>
+      <path d="M322 224c-20 2-40 8-56 16"/>
+    </g>
+  </g>
+
+  <!-- 腿 -->
+  <g stroke="#3A2E2A" stroke-width="9" stroke-linecap="round">
+    <path d="M150 372v22"/>
+    <path d="M196 380v22"/>
+    <path d="M242 372v22"/>
+  </g>
+  <g fill="#3A2E2A">
+    <ellipse cx="150" cy="398" rx="11" ry="7"/>
+    <ellipse cx="196" cy="406" rx="11" ry="7"/>
+    <ellipse cx="242" cy="398" rx="11" ry="7"/>
+  </g>
+
+  <!-- 身体 -->
+  <ellipse cx="196" cy="300" rx="86" ry="78" fill="url(#bBody)"/>
+  <g clip-path="url(#bBodyClip)">
+    <rect x="100" y="252" width="200" height="26" fill="#3A2E2A" opacity="0.9"/>
+    <rect x="100" y="308" width="200" height="26" fill="#3A2E2A" opacity="0.9"/>
+    <rect x="100" y="362" width="200" height="20" fill="#3A2E2A" opacity="0.9"/>
+  </g>
+  <ellipse cx="196" cy="300" rx="86" ry="78" fill="url(#bBody)" opacity="0.14"/>
+
+  <!-- 头 -->
+  <circle cx="196" cy="150" r="92" fill="url(#bHead)"/>
+
+  <!-- 触角 -->
+  <path d="M166 66c-6-26 2-42 20-48" fill="none" stroke="#3A2E2A" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="190" cy="14" r="10" fill="#3A2E2A"/>
+  <path d="M226 66c6-26 20-38 38-40" fill="none" stroke="#3A2E2A" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="270" cy="22" r="10" fill="#3A2E2A"/>
+
+  <!-- 腮红 -->
+  <ellipse cx="128" cy="176" rx="22" ry="16" fill="url(#bCheek)"/>
+  <ellipse cx="266" cy="176" rx="22" ry="16" fill="url(#bCheek)"/>
+
+  <!-- 眼睛 -->
+  <ellipse cx="162" cy="142" rx="24" ry="27" fill="#FFFFFF"/>
+  <ellipse cx="232" cy="142" rx="24" ry="27" fill="#FFFFFF"/>
+  <circle cx="166" cy="145" r="18" fill="#2E2320"/>
+  <circle cx="236" cy="145" r="18" fill="#2E2320"/>
+  <circle cx="172" cy="136" r="6.4" fill="#FFFFFF"/>
+  <circle cx="242" cy="136" r="6.4" fill="#FFFFFF"/>
+  <circle cx="162" cy="154" r="3" fill="#FFFFFF" opacity="0.8"/>
+  <circle cx="232" cy="154" r="3" fill="#FFFFFF" opacity="0.8"/>
+
+  <!-- 微笑 -->
+  <path d="M184 184c7 8 18 8 25 0" fill="none" stroke="#4A3527" stroke-width="5.5" stroke-linecap="round"/>
+
+  <!-- 手里的小花篮 -->
+  <g transform="translate(52,300)">
+    <path d="M18 2c12 8 40 8 52 0" fill="none" stroke="#B98B4E" stroke-width="5" stroke-linecap="round"/>
+    <path d="M2 8h80l-10 50H12z" fill="url(#bBasket)"/>
+    <g stroke="#A87B3F" stroke-width="2.4" opacity="0.6">
+      <path d="M8 22h66M11 36h60M14 50h52"/>
+    </g>
+    <g>
+      <circle cx="20" cy="0" r="9" fill="#FF9BB8"/>
+      <circle cx="40" cy="-7" r="10" fill="#FFD84D"/>
+      <circle cx="60" cy="0" r="9" fill="#8FD7B0"/>
+      <circle cx="30" cy="-12" r="6" fill="#FFF6E6"/>
+      <circle cx="52" cy="-11" r="6" fill="#FFF6E6"/>
+    </g>
+  </g>
+
+  <!-- 小手 -->
+  <ellipse cx="120" cy="322" rx="17" ry="14" fill="#FFDB55" transform="rotate(-14 120 322)"/>
+  <ellipse cx="272" cy="322" rx="17" ry="14" fill="#FFDB55" transform="rotate(14 272 322)"/>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="fSkin" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#FFE3DC"/>
+      <stop offset="1" stop-color="#F7B7AB"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#FFF7EC"/>
+  <g>
+    <path d="M14 24c-5-7-4-13 1-14 4-1 8 2 9 7z" fill="url(#fSkin)" stroke="#D69C8F" stroke-width="1.4"/>
+    <path d="M50 24c5-7 4-13-1-14-4-1-8 2-9 7z" fill="url(#fSkin)" stroke="#D69C8F" stroke-width="1.4"/>
+    <ellipse cx="32" cy="34" rx="21" ry="19" fill="url(#fSkin)" stroke="#D69C8F" stroke-width="1.4"/>
+    <ellipse cx="32" cy="40" rx="9" ry="7" fill="#F5A99C" stroke="#DE9E91" stroke-width="1.2"/>
+    <ellipse cx="29" cy="39.5" rx="1.6" ry="2.4" fill="#C97F73"/>
+    <ellipse cx="35" cy="39.5" rx="1.6" ry="2.4" fill="#C97F73"/>
+    <path d="M23 30c1.6-2.2 5.2-2.2 6.8 0" fill="none" stroke="#5B453C" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M34.2 30c1.6-2.2 5.2-2.2 6.8 0" fill="none" stroke="#5B453C" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+</svg>

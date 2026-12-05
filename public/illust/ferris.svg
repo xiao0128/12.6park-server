@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560" role="img" aria-label="摩天轮">
+  <defs>
+    <linearGradient id="fSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FDF1E2"/>
+      <stop offset="0.55" stop-color="#FFE4D6"/>
+      <stop offset="1" stop-color="#F5DCEA"/>
+    </linearGradient>
+    <linearGradient id="fCabin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFDF7"/>
+      <stop offset="1" stop-color="#FFE6D4"/>
+    </linearGradient>
+    <linearGradient id="fFrame" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F7CDB8"/>
+      <stop offset="1" stop-color="#E9AF9C"/>
+    </linearGradient>
+    <radialGradient id="fSun" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFF7DC" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#FFE9B8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fHill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D8EEDD"/>
+      <stop offset="1" stop-color="#B4D8C2"/>
+    </linearGradient>
+    <filter id="fBlur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="560" fill="url(#fSky)"/>
+  <circle cx="150" cy="128" r="160" fill="url(#fSun)"/>
+
+  <g fill="#FFFFFF" opacity="0.72" filter="url(#fBlur)">
+    <ellipse cx="640" cy="120" rx="90" ry="32"/>
+    <ellipse cx="700" cy="102" rx="52" ry="22"/>
+    <ellipse cx="118" cy="250" rx="70" ry="26"/>
+  </g>
+
+  <!-- 远山 -->
+  <path d="M0 470c100-40 180-30 268-6 88 24 150 20 236-12 86-32 190-30 296 10v98H0z" fill="#E6DCF5" opacity="0.6"/>
+
+  <!-- 摩天轮 -->
+  <g>
+    <!-- 支架 -->
+    <path d="M400 250L288 486h224z" fill="none" stroke="#E2B49B" stroke-width="9" stroke-linejoin="round"/>
+    <path d="M400 250v236" stroke="#E7BFA8" stroke-width="6" opacity="0.75"/>
+    <!-- 轮圈 -->
+    <circle cx="400" cy="250" r="176" fill="none" stroke="url(#fFrame)" stroke-width="8"/>
+    <circle cx="400" cy="250" r="152" fill="none" stroke="#F3C9B2" stroke-width="4" opacity="0.85"/>
+    <circle cx="400" cy="250" r="40" fill="#FFF6E8" stroke="#E9B39C" stroke-width="6"/>
+    <circle cx="400" cy="250" r="14" fill="#F9C3B8"/>
+
+    <!-- 辐条 + 座舱 -->
+    <g stroke="#EBC0A8" stroke-width="4">
+      <g id="spokes">
+        <line x1="400" y1="250" x2="400" y2="74"/>
+        <line x1="400" y1="250" x2="487" y2="111"/>
+        <line x1="400" y1="250" x2="552" y2="197"/>
+        <line x1="400" y1="250" x2="576" y2="250"/>
+        <line x1="400" y1="250" x2="552" y2="303"/>
+        <line x1="400" y1="250" x2="487" y2="389"/>
+        <line x1="400" y1="250" x2="400" y2="426"/>
+        <line x1="400" y1="250" x2="313" y2="389"/>
+        <line x1="400" y1="250" x2="248" y2="303"/>
+        <line x1="400" y1="250" x2="224" y2="250"/>
+        <line x1="400" y1="250" x2="248" y2="197"/>
+        <line x1="400" y1="250" x2="313" y2="111"/>
+      </g>
+    </g>
+
+    <g fill="url(#fCabin)" stroke="#E6AF9A" stroke-width="3.5">
+      <g transform="translate(400,74)"><rect x="-30" y="0" width="60" height="46" rx="14"/><path d="M-30 12h60" stroke-width="2" opacity="0.5"/></g>
+      <g transform="translate(487,111) rotate(30)"><rect x="-30" y="0" width="60" height="46" rx="14"/></g>
+      <g transform="translate(552,197) rotate(60)"><rect x="-30" y="0" width="60" height="46" rx="14"/></g>
+      <g transform="translate(576,250) rotate(90)"><rect x="-30" y="0" width="60" height="46" rx="14"/></g>
+      <g transform="translate(552,303) rotate(120)"><rect x="-30" y="0" width="60" height="46" rx="14"/></g>
+      <g transform="translate(487,389) rotate(150)"><rect x="-30" y="0" width="60" height="46" rx="14"/></g>
+      <g transform="translate(400,426) rotate(180)"><rect x="-30" y="0" width="60" height="46" rx="14"/></g>
+      <g transform="translate(313,389) rotate(210)"><rect x="-30" y="0" width="60" height="46" rx="14"/></g>
+      <g transform="translate(248,303) rotate(240)"><rect x="-30" y="0" width="60" height="46" rx="14"/></g>
+      <g transform="translate(224,250) rotate(270)"><rect x="-30" y="0" width="60" height="46" rx="14"/></g>
+      <g transform="translate(248,197) rotate(300)"><rect x="-30" y="0" width="60" height="46" rx="14"/></g>
+      <g transform="translate(313,111) rotate(330)"><rect x="-30" y="0" width="60" height="46" rx="14"/></g>
+    </g>
+
+    <!-- 座舱小窗 -->
+    <g fill="#F7C1B0" opacity="0.75">
+      <circle cx="400" cy="98" r="9"/>
+      <circle cx="489" cy="133" r="9"/>
+      <circle cx="508" cy="236" r="9"/>
+      <circle cx="400" cy="404" r="9"/>
+      <circle cx="292" cy="236" r="9"/>
+    </g>
+
+    <!-- 底座 -->
+    <ellipse cx="400" cy="492" rx="128" ry="16" fill="#D8C4B4" opacity="0.5"/>
+    <rect x="366" y="452" width="68" height="42" rx="12" fill="#FFF6E8" stroke="#E6B49A" stroke-width="4"/>
+  </g>
+
+  <!-- 草地 -->
+  <path d="M0 492c118-24 240-16 400-4s278 4 400-8v80H0z" fill="url(#fHill)"/>
+  <g fill="#F9C3B8">
+    <circle cx="120" cy="524" r="6"/><circle cx="176" cy="536" r="5"/>
+    <circle cx="640" cy="528" r="6"/><circle cx="700" cy="540" r="5"/>
+  </g>
+  <g stroke="#A8C9A8" stroke-width="3" stroke-linecap="round" opacity="0.85">
+    <path d="M96 548c4-12 4-20 2-30"/>
+    <path d="M712 552c4-12 4-20 2-30"/>
+  </g>
+
+  <!-- 小鸟 -->
+  <g stroke="#C79A8E" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.7">
+    <path d="M634 84c8-8 16-8 24 0"/>
+    <path d="M664 68c7-7 14-7 21 0"/>
+  </g>
+
+  <g fill="#FFF6E4">
+    <path d="M96 96l4 12 12 4-12 4-4 12-4-12-12-4 12-4z" opacity="0.9"/>
+  </g>
+</svg>

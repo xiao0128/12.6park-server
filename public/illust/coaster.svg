@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560" role="img" aria-label="过山车">
+  <defs>
+    <linearGradient id="cSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#EAF2F7"/>
+      <stop offset="0.5" stop-color="#FBE9E2"/>
+      <stop offset="1" stop-color="#FFE1D4"/>
+    </linearGradient>
+    <linearGradient id="cTrack" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E7B79C"/>
+      <stop offset="1" stop-color="#C9A0A8"/>
+    </linearGradient>
+    <linearGradient id="cCart" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFDF6"/>
+      <stop offset="1" stop-color="#FFD9D2"/>
+    </linearGradient>
+    <linearGradient id="cHill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D8EEDD"/>
+      <stop offset="1" stop-color="#AFD4BE"/>
+    </linearGradient>
+    <filter id="cBlur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="560" fill="url(#cSky)"/>
+  <g fill="#FFFFFF" opacity="0.7" filter="url(#cBlur)">
+    <ellipse cx="640" cy="96" rx="86" ry="30"/>
+    <ellipse cx="120" cy="150" rx="74" ry="26"/>
+  </g>
+
+  <!-- 轨道阴影 -->
+  <path d="M-10 392C86 392 132 190 236 190s128 178 226 178 128-136 214-136c62 0 90 54 134 76"
+        fill="none" stroke="#E3D3CC" stroke-width="22" opacity="0.55" stroke-linecap="round"/>
+
+  <!-- 轨道 -->
+  <path id="track" d="M-10 386C86 386 132 184 236 184s128 178 226 178 128-136 214-136c62 0 90 54 134 76"
+        fill="none" stroke="url(#cTrack)" stroke-width="9" stroke-linecap="round"/>
+  <path d="M-10 386C86 386 132 184 236 184s128 178 226 178 128-136 214-136c62 0 90 54 134 76"
+        fill="none" stroke="#FFF6E8" stroke-width="3" opacity="0.6" stroke-dasharray="14 18" stroke-linecap="round"/>
+
+  <!-- 轨道支柱 -->
+  <g stroke="#D9B5A4" stroke-width="5" opacity="0.75" stroke-linecap="round">
+    <path d="M120 300v116"/>
+    <path d="M236 190v226"/>
+    <path d="M330 268v148"/>
+    <path d="M462 360v76"/>
+    <path d="M560 232v204"/>
+    <path d="M660 180v256"/>
+    <path d="M744 246v190"/>
+  </g>
+
+  <!-- 小车厢 -->
+  <g transform="translate(196,214) rotate(-14)">
+    <rect x="-46" y="-14" width="92" height="58" rx="20" fill="url(#cCart)" stroke="#E3A99A" stroke-width="4"/>
+    <path d="M-30 6h60" stroke="#E9B8A8" stroke-width="3" opacity="0.7" stroke-linecap="round"/>
+    <circle cx="-20" cy="46" r="9" fill="#C79A8E"/>
+    <circle cx="20" cy="46" r="9" fill="#C79A8E"/>
+    <g fill="#F58E80" opacity="0.5">
+      <circle cx="-26" cy="18" r="6"/><circle cx="26" cy="18" r="6"/>
+    </g>
+  </g>
+  <g transform="translate(556,236) rotate(16)">
+    <rect x="-40" y="-12" width="80" height="50" rx="18" fill="url(#cCart)" stroke="#E3A99A" stroke-width="4" opacity="0.95"/>
+    <circle cx="-18" cy="40" r="8" fill="#C79A8E" opacity="0.8"/>
+    <circle cx="18" cy="40" r="8" fill="#C79A8E" opacity="0.8"/>
+  </g>
+
+  <!-- 草地 -->
+  <path d="M0 468c120-26 250-18 400-6s276 6 400-6v104H0z" fill="url(#cHill)"/>
+  <g fill="#F9C3B8">
+    <circle cx="92" cy="512" r="6"/><circle cx="660" cy="512" r="6"/><circle cx="716" cy="524" r="5"/>
+  </g>
+
+  <!-- 气球 -->
+  <g>
+    <path d="M700 300l-14 52" stroke="#C9A98C" stroke-width="2.5"/>
+    <ellipse cx="700" cy="284" rx="22" ry="26" fill="#F9C3B8" opacity="0.9"/>
+    <path d="M688 310l12 10 12-10" fill="#F9C3B8" opacity="0.9"/>
+  </g>
+
+  <g fill="#FFF6E4">
+    <path d="M72 92l4 12 12 4-12 4-4 12-4-12-12-4 12-4z" opacity="0.85"/>
+    <path d="M330 76l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" opacity="0.6"/>
+  </g>
+</svg>

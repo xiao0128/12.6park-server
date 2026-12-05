@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" role="img" aria-label="游乐园导览地图">
+  <defs>
+    <radialGradient id="mGlow" cx="0.5" cy="0.4" r="0.65">
+      <stop offset="0" stop-color="#FFFDF6" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#FDF0DE" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="mLawn" cx="0.45" cy="0.4" r="0.7">
+      <stop offset="0" stop-color="#E9F5E7"/>
+      <stop offset="1" stop-color="#CFE7D5"/>
+    </radialGradient>
+    <radialGradient id="mLawn2" cx="0.5" cy="0.5" r="0.7">
+      <stop offset="0" stop-color="#E4F2E6"/>
+      <stop offset="1" stop-color="#C7E0CD"/>
+    </radialGradient>
+    <linearGradient id="mPond" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E2EFF7"/>
+      <stop offset="1" stop-color="#C4DCEC"/>
+    </linearGradient>
+    <radialGradient id="mTree" cx="0.38" cy="0.3" r="0.78">
+      <stop offset="0" stop-color="#EAF6E8"/>
+      <stop offset="1" stop-color="#B2D6BC"/>
+    </radialGradient>
+    <radialGradient id="mBloom" cx="0.4" cy="0.32" r="0.78">
+      <stop offset="0" stop-color="#FFE6DC"/>
+      <stop offset="1" stop-color="#F3B8AA"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="560" fill="#FBF2E2"/>
+  <rect width="1200" height="560" fill="url(#mGlow)"/>
+
+  <!-- 草坪 -->
+  <path d="M70 96c110-58 232-70 348-44 108 24 176 12 268-14 96-28 196-16 272 30 82 50 116 132 106 212-9 78-58 140-128 182-72 44-166 54-262 44-102-11-180 4-268 28-92 26-182 16-252-26C62 466 26 396 32 318 38 240 34 138 70 96z"
+        fill="url(#mLawn)" opacity="0.62"/>
+  <path d="M310 40c82-18 150 6 208 26 40 14 74 18 108 10-52 26-110 30-172 20-58-10-110-30-144-56z"
+        fill="url(#mLawn2)" opacity="0.55"/>
+  <path d="M700 470c96-26 190-22 268 8 30 12 54 26 72 42-108 14-226 10-340-50z"
+        fill="url(#mLawn2)" opacity="0.5"/>
+
+  <!-- 池塘 -->
+  <ellipse cx="1010" cy="470" rx="112" ry="54" fill="url(#mPond)" opacity="0.92"/>
+  <ellipse cx="1010" cy="466" rx="82" ry="34" fill="#EDF5FA" opacity="0.72"/>
+  <g fill="#FFFFFF" opacity="0.62">
+    <ellipse cx="984" cy="462" rx="20" ry="5"/>
+    <ellipse cx="1032" cy="474" rx="14" ry="4"/>
+  </g>
+
+  <!-- 树丛 -->
+  <g fill="url(#mTree)">
+    <circle cx="196" cy="118" r="34"/><circle cx="238" cy="136" r="26"/>
+    <circle cx="1010" cy="196" r="30"/><circle cx="1050" cy="216" r="22"/>
+    <circle cx="300" cy="486" r="30"/><circle cx="342" cy="502" r="22"/>
+    <circle cx="118" cy="352" r="30"/><circle cx="156" cy="370" r="22"/>
+    <circle cx="742" cy="120" r="26"/><circle cx="774" cy="134" r="18"/>
+    <circle cx="520" cy="512" r="26"/><circle cx="554" cy="524" r="18"/>
+  </g>
+  <g fill="#FFFFFF" opacity="0.34">
+    <circle cx="186" cy="106" r="12"/><circle cx="1002" cy="186" r="11"/>
+    <circle cx="290" cy="476" r="10"/><circle cx="110" cy="342" r="10"/>
+  </g>
+
+  <!-- 樱花树 -->
+  <g fill="url(#mBloom)">
+    <circle cx="446" cy="168" r="38"/><circle cx="408" cy="182" r="26"/><circle cx="486" cy="182" r="26"/>
+    <circle cx="446" cy="140" r="24"/>
+  </g>
+  <g fill="#FFFFFF" opacity="0.4">
+    <circle cx="434" cy="158" r="13"/><circle cx="470" cy="176" r="10"/>
+  </g>
+
+  <!-- 花点 -->
+  <g fill="#F9C3B8" opacity="0.6">
+    <circle cx="268" cy="392" r="5"/><circle cx="302" cy="412" r="4"/>
+    <circle cx="836" cy="286" r="5"/><circle cx="866" cy="306" r="4"/>
+    <circle cx="470" cy="452" r="5"/><circle cx="500" cy="470" r="4"/>
+    <circle cx="900" cy="150" r="5"/><circle cx="928" cy="168" r="4"/>
+  </g>
+  <g fill="#E9D9F3" opacity="0.55">
+    <circle cx="168" cy="256" r="4"/><circle cx="1050" cy="386" r="4"/><circle cx="640" cy="490" r="4"/>
+  </g>
+
+  <!-- 小云 -->
+  <g fill="#FFFFFF" opacity="0.6">
+    <ellipse cx="620" cy="52" rx="58" ry="18"/>
+    <ellipse cx="668" cy="44" rx="34" ry="12"/>
+    <ellipse cx="1080" cy="80" rx="46" ry="14"/>
+  </g>
+
+  <!-- 角落星点 -->
+  <g fill="#FFF6E4" opacity="0.9">
+    <path d="M1144 46l4 12 12 4-12 4-4 12-4-12-12-4 12-4z"/>
+    <path d="M64 300l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" opacity="0.7"/>
+  </g>
+</svg>

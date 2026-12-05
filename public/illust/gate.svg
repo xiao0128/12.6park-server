@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560" role="img" aria-label="乐园拱门">
+  <defs>
+    <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF3E0"/>
+      <stop offset="0.52" stop-color="#FFE7D9"/>
+      <stop offset="1" stop-color="#FFD9D2"/>
+    </linearGradient>
+    <linearGradient id="gArch" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#FFFCF6"/>
+      <stop offset="0.55" stop-color="#FFEFDD"/>
+      <stop offset="1" stop-color="#F8DCC4"/>
+    </linearGradient>
+    <linearGradient id="gHill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D8EEDD"/>
+      <stop offset="1" stop-color="#BEDFC9"/>
+    </linearGradient>
+    <linearGradient id="gHill2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E6DCF5"/>
+      <stop offset="1" stop-color="#CFC0E8"/>
+    </linearGradient>
+    <radialGradient id="gSun" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFF6D8" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#FFE9B8" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="gSoft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="560" fill="url(#gSky)"/>
+  <circle cx="618" cy="132" r="150" fill="url(#gSun)"/>
+
+  <!-- 云 -->
+  <g fill="#FFFFFF" opacity="0.75" filter="url(#gSoft)">
+    <ellipse cx="152" cy="126" rx="86" ry="34"/>
+    <ellipse cx="206" cy="108" rx="56" ry="26"/>
+    <ellipse cx="104" cy="140" rx="48" ry="22"/>
+    <ellipse cx="676" cy="238" rx="72" ry="26"/>
+    <ellipse cx="620" cy="226" rx="44" ry="20"/>
+  </g>
+
+  <!-- 远山 -->
+  <path d="M0 402c68-46 128-70 196-62s104 40 168 32 118-50 190-42 168 54 246 66v184H0z" fill="url(#gHill2)" opacity="0.55"/>
+  <path d="M0 448c82-52 152-72 232-58s116 46 186 36 132-58 214-44 128 40 168 52v126H0z" fill="url(#gHill)"/>
+
+  <!-- 拱门主体 -->
+  <g>
+    <path d="M236 500V332c0-92 74-166 164-166s164 74 164 166v168z" fill="url(#gArch)"/>
+    <path d="M300 500V344c0-56 45-102 100-102s100 46 100 102v156z" fill="#F7C9BE" opacity="0.55"/>
+    <path d="M236 500V332c0-92 74-166 164-166s164 74 164 166v168" fill="none" stroke="#E6C3A6" stroke-width="6"/>
+    <path d="M300 500V344c0-56 45-102 100-102s100 46 100 102v156" fill="none" stroke="#E9B8AB" stroke-width="5" opacity="0.8"/>
+
+    <!-- 拱顶小旗 -->
+    <path d="M400 158V96" stroke="#C79A8E" stroke-width="6" stroke-linecap="round"/>
+    <path d="M400 96l64 20-64 22z" fill="#F9C3B8" stroke="#E9A99B" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="400" cy="88" r="9" fill="#FFE9B8" stroke="#DCBE86" stroke-width="3"/>
+
+    <!-- 柱头装饰 -->
+    <g fill="#FFE9B8" stroke="#DDB070" stroke-width="3">
+      <rect x="222" y="326" width="28" height="14" rx="7"/>
+      <rect x="550" y="326" width="28" height="14" rx="7"/>
+    </g>
+    <!-- 灯泡串 -->
+    <g>
+      <path d="M250 320c50 34 100 46 150 46s100-12 150-46" fill="none" stroke="#D9B98A" stroke-width="2.5" opacity="0.8"/>
+      <g fill="#FFF6DC" stroke="#E4C68F" stroke-width="2">
+        <circle cx="292" cy="348" r="8"/>
+        <circle cx="352" cy="364" r="8"/>
+        <circle cx="400" cy="368" r="8"/>
+        <circle cx="448" cy="364" r="8"/>
+        <circle cx="508" cy="348" r="8"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- 草地 -->
+  <path d="M0 500h800v60H0z" fill="#CBDFC4"/>
+  <path d="M0 500c120-18 250-8 400 0s280 6 400-4v64H0z" fill="#D8EEDD"/>
+
+  <!-- 小灯柱 -->
+  <g stroke="#C79A8E" stroke-width="4" stroke-linecap="round">
+    <path d="M150 500V432"/>
+    <path d="M650 500V432"/>
+  </g>
+  <g fill="#FFE9B8" stroke="#DDB070" stroke-width="3">
+    <circle cx="150" cy="420" r="16"/>
+    <circle cx="650" cy="420" r="16"/>
+  </g>
+
+  <!-- 花与草 -->
+  <g>
+    <g fill="#F9C3B8">
+      <circle cx="196" cy="486" r="7"/>
+      <circle cx="250" cy="498" r="6"/>
+      <circle cx="560" cy="492" r="7"/>
+      <circle cx="612" cy="504" r="6"/>
+    </g>
+    <g fill="#FFF6E4" opacity="0.9">
+      <circle cx="196" cy="486" r="3"/>
+      <circle cx="560" cy="492" r="3"/>
+    </g>
+    <g stroke="#A8C9A8" stroke-width="3" stroke-linecap="round" opacity="0.9">
+      <path d="M210 512c4-12 4-20 2-30"/>
+      <path d="M586 514c4-10 3-18 1-28"/>
+      <path d="M330 520c2-10 2-16 0-24"/>
+      <path d="M470 522c2-10 2-16 0-26"/>
+    </g>
+  </g>
+
+  <!-- 星点 -->
+  <g fill="#FFF6E4">
+    <path d="M700 96l4 12 12 4-12 4-4 12-4-12-12-4 12-4z" opacity="0.9"/>
+    <path d="M92 76l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" opacity="0.75"/>
+  </g>
+</svg>

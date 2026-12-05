@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 620" width="800" height="620" role="img" aria-label="星空烟花广场">
+  <defs>
+    <linearGradient id="nSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3E3556"/>
+      <stop offset="0.4" stop-color="#584A72"/>
+      <stop offset="0.72" stop-color="#8A7595"/>
+      <stop offset="1" stop-color="#C79BA0"/>
+    </linearGradient>
+    <linearGradient id="nHill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4A3F58"/>
+      <stop offset="1" stop-color="#2E2839"/>
+    </linearGradient>
+    <radialGradient id="fw1" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFF3D0" stop-opacity="0.95"/>
+      <stop offset="0.4" stop-color="#FFD9A8" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#FFC79A" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="fw2" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFE6F0" stop-opacity="0.9"/>
+      <stop offset="0.45" stop-color="#F9B8C8" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#E8A0BC" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="fw3" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#E8F4FF" stop-opacity="0.9"/>
+      <stop offset="0.45" stop-color="#B9D8F0" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#9EC2E0" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="nGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="620" fill="url(#nSky)"/>
+
+  <!-- 星星 -->
+  <g fill="#FFF6E4">
+    <circle cx="70" cy="70" r="2.4" opacity="0.9"/>
+    <circle cx="150" cy="130" r="1.8" opacity="0.7"/>
+    <circle cx="240" cy="60" r="2" opacity="0.8"/>
+    <circle cx="330" cy="110" r="1.6" opacity="0.6"/>
+    <circle cx="430" cy="52" r="2.2" opacity="0.85"/>
+    <circle cx="520" cy="120" r="1.7" opacity="0.65"/>
+    <circle cx="610" cy="66" r="2.3" opacity="0.9"/>
+    <circle cx="700" cy="140" r="1.8" opacity="0.7"/>
+    <circle cx="760" cy="60" r="2" opacity="0.75"/>
+    <circle cx="100" cy="210" r="1.6" opacity="0.5"/>
+    <circle cx="380" cy="190" r="1.5" opacity="0.45"/>
+    <circle cx="660" cy="210" r="1.7" opacity="0.5"/>
+    <circle cx="200" cy="40" r="1.5" opacity="0.5"/>
+    <circle cx="480" cy="170" r="1.4" opacity="0.4"/>
+  </g>
+  <g fill="#FFF3D0" opacity="0.85">
+    <path d="M556 96l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/>
+    <path d="M292 150l2.5 7.5 7.5 2.5-7.5 2.5-2.5 7.5-2.5-7.5-7.5-2.5 7.5-2.5z" opacity="0.7"/>
+  </g>
+
+  <!-- 烟花 -->
+  <g opacity="0.95">
+    <g transform="translate(170,190)">
+      <circle r="90" fill="url(#fw1)"/>
+      <g stroke="#FFE9C0" stroke-width="2.4" stroke-linecap="round" filter="url(#nGlow)">
+        <path d="M0 0L0 -92"/><path d="M0 0L64 -66"/><path d="M0 0L92 0"/><path d="M0 0L64 66"/>
+        <path d="M0 0L0 92"/><path d="M0 0L-64 66"/><path d="M0 0L-92 0"/><path d="M0 0L-64 -66"/>
+      </g>
+      <g fill="#FFF3D0">
+        <circle cx="0" cy="-92" r="4"/><circle cx="64" cy="-66" r="4"/><circle cx="92" cy="0" r="4"/>
+        <circle cx="64" cy="66" r="4"/><circle cx="0" cy="92" r="4"/><circle cx="-64" cy="66" r="4"/>
+        <circle cx="-92" cy="0" r="4"/><circle cx="-64" cy="-66" r="4"/>
+      </g>
+    </g>
+
+    <g transform="translate(618,164) scale(0.86)">
+      <circle r="86" fill="url(#fw2)"/>
+      <g stroke="#FFC9DC" stroke-width="2.2" stroke-linecap="round" filter="url(#nGlow)">
+        <path d="M0 0L0 -86"/><path d="M0 0L60 -60"/><path d="M0 0L86 0"/><path d="M0 0L60 60"/>
+        <path d="M0 0L0 86"/><path d="M0 0L-60 60"/><path d="M0 0L-86 0"/><path d="M0 0L-60 -60"/>
+      </g>
+      <g fill="#FFE0EC">
+        <circle cx="0" cy="-86" r="3.6"/><circle cx="60" cy="-60" r="3.6"/><circle cx="86" cy="0" r="3.6"/>
+        <circle cx="60" cy="60" r="3.6"/><circle cx="0" cy="86" r="3.6"/><circle cx="-60" cy="60" r="3.6"/>
+        <circle cx="-86" cy="0" r="3.6"/><circle cx="-60" cy="-60" r="3.6"/>
+      </g>
+    </g>
+
+    <g transform="translate(400,110) scale(0.6)">
+      <circle r="80" fill="url(#fw3)"/>
+      <g stroke="#CFE4F7" stroke-width="2.2" stroke-linecap="round" filter="url(#nGlow)">
+        <path d="M0 0L0 -80"/><path d="M0 0L56 -56"/><path d="M0 0L80 0"/><path d="M0 0L56 56"/>
+        <path d="M0 0L0 80"/><path d="M0 0L-56 56"/><path d="M0 0L-80 0"/><path d="M0 0L-56 -56"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- 地面山丘 -->
+  <path d="M0 470c110-40 210-30 300 0 60 20 100 24 160 10 90-22 180-26 340 6v134H0z" fill="url(#nHill)"/>
+  <path d="M0 520c120-22 230-14 340 6 70 12 120 10 190-6 90-22 180-16 270 4v96H0z" fill="#241F2E" opacity="0.85"/>
+
+  <!-- 前景草 -->
+  <g stroke="#3A3244" stroke-width="3" stroke-linecap="round" opacity="0.9">
+    <path d="M120 590c6-18 6-30 2-44"/>
+    <path d="M156 596c4-14 4-24 0-36"/>
+    <path d="M660 592c6-18 6-30 2-44"/>
+    <path d="M700 598c4-14 4-24 0-36"/>
+  </g>
+</svg>

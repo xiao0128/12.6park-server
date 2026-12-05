@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560" role="img" aria-label="抓娃娃机">
+  <defs>
+    <linearGradient id="clBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFD9D2"/>
+      <stop offset="1" stop-color="#F5B3AC"/>
+    </linearGradient>
+    <linearGradient id="clGlass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.85"/>
+      <stop offset="0.45" stop-color="#EAF6FF" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#D8ECF7" stop-opacity="0.6"/>
+    </linearGradient>
+    <linearGradient id="clFloor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFE3C9"/>
+      <stop offset="1" stop-color="#F6C9A6"/>
+    </linearGradient>
+    <linearGradient id="clRoof" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF3E4"/>
+      <stop offset="1" stop-color="#FFD6C6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="800" height="560" fill="#FFF3E6"/>
+  <circle cx="400" cy="290" r="230" fill="#FFE7D8" opacity="0.55"/>
+
+  <!-- 机身 -->
+  <rect x="196" y="96" width="408" height="392" rx="34" fill="url(#clBody)"/>
+  <rect x="214" y="114" width="372" height="356" rx="26" fill="#FFF9F0"/>
+
+  <!-- 顶部招牌 -->
+  <rect x="250" y="62" width="300" height="52" rx="26" fill="url(#clRoof)"/>
+  <text x="400" y="96" text-anchor="middle" font-family="sans-serif" font-size="24" fill="#C2543D" letter-spacing="4">抓 娃 娃</text>
+
+  <!-- 玻璃舱 -->
+  <rect x="238" y="132" width="324" height="238" rx="14" fill="url(#clGlass)" stroke="#F0C9BE" stroke-width="3"/>
+
+  <!-- 顶部滑轨 -->
+  <rect x="252" y="146" width="296" height="10" rx="5" fill="#E7C7BB"/>
+  <rect x="378" y="140" width="44" height="26" rx="8" fill="#FFC6B8"/>
+  <path d="M400 166v22" stroke="#D9A99C" stroke-width="5" stroke-linecap="round"/>
+  <!-- 爪子 -->
+  <g stroke="#D9A99C" stroke-width="6" stroke-linecap="round" fill="none">
+    <path d="M400 188c-14 12-20 22-20 34"/>
+    <path d="M400 188c14 12 20 22 20 34"/>
+    <path d="M400 188v30"/>
+  </g>
+
+  <!-- 舱底娃娃 -->
+  <g>
+    <!-- 小猪 -->
+    <g transform="translate(300 322)">
+      <circle cx="0" cy="0" r="26" fill="#FFC9C6"/>
+      <path d="M-22 -16c-6-8-3-14 3-14 5 0 8 4 9 9z" fill="#F7A9A4"/>
+      <path d="M22 -16c6-8 3-14-3-14-5 0-8 4-9 9z" fill="#F7A9A4"/>
+      <circle cx="-8" cy="-2" r="3.4" fill="#3B2C28"/>
+      <circle cx="8" cy="-2" r="3.4" fill="#3B2C28"/>
+      <ellipse cx="0" cy="9" rx="10" ry="7" fill="#F79C97"/>
+      <circle cx="-4" cy="9" r="1.6" fill="#C97A75"/>
+      <circle cx="4" cy="9" r="1.6" fill="#C97A75"/>
+      <path d="M-20 20c6 5 34 5 40 0" stroke="#8CCBE8" stroke-width="8" fill="none" stroke-linecap="round"/>
+    </g>
+    <!-- 小蜜蜂 -->
+    <g transform="translate(392 336)">
+      <circle cx="0" cy="-10" r="22" fill="#FFD75A"/>
+      <ellipse cx="0" cy="18" rx="24" ry="20" fill="#FFD23F"/>
+      <path d="M-22 12h44" stroke="#3A2E2A" stroke-width="6" stroke-linecap="round"/>
+      <path d="M-20 26h40" stroke="#3A2E2A" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="-7" cy="-12" r="5" fill="#2E2320"/>
+      <circle cx="7" cy="-12" r="5" fill="#2E2320"/>
+      <path d="M-6 -2c3 3 9 3 12 0" stroke="#4A3527" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M-8 -30c-2-7 1-11 5-12" stroke="#3A2E2A" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M8 -30c3-6 7-9 12-9" stroke="#3A2E2A" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <ellipse cx="-26" cy="8" rx="14" ry="8" fill="#FFFFFF" opacity="0.6" transform="rotate(-20 -26 8)"/>
+      <ellipse cx="26" cy="8" rx="14" ry="8" fill="#FFFFFF" opacity="0.6" transform="rotate(20 26 8)"/>
+    </g>
+    <!-- 小熊 -->
+    <g transform="translate(482 330)">
+      <circle cx="0" cy="0" r="26" fill="#D9B08C"/>
+      <circle cx="-18" cy="-18" r="9" fill="#C89B79"/>
+      <circle cx="18" cy="-18" r="9" fill="#C89B79"/>
+      <circle cx="-8" cy="-2" r="3.2" fill="#3B2C28"/>
+      <circle cx="8" cy="-2" r="3.2" fill="#3B2C28"/>
+      <ellipse cx="0" cy="10" rx="9" ry="7" fill="#F0D8BF"/>
+      <circle cx="0" cy="7" r="2.4" fill="#5A4034"/>
+      <path d="M-16 22c5 4 27 4 32 0" stroke="#8FD7B0" stroke-width="7" fill="none" stroke-linecap="round"/>
+    </g>
+    <!-- 小兔子 -->
+    <g transform="translate(350 268)">
+      <ellipse cx="-9" cy="-30" rx="7" ry="18" fill="#FFF3F6"/>
+      <ellipse cx="9" cy="-30" rx="7" ry="18" fill="#FFF3F6"/>
+      <circle cx="0" cy="0" r="24" fill="#FFF7F9"/>
+      <circle cx="-8" cy="-2" r="3.2" fill="#3B2C28"/>
+      <circle cx="8" cy="-2" r="3.2" fill="#3B2C28"/>
+      <ellipse cx="0" cy="8" rx="6" ry="5" fill="#FFC2CE"/>
+      <path d="M-14 20c4 3 24 3 28 0" stroke="#C9B2EC" stroke-width="6" fill="none" stroke-linecap="round"/>
+    </g>
+    <!-- 星星 -->
+    <g transform="translate(444 262)">
+      <path d="M0 -24l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#FFE08A"/>
+      <circle cx="-5" cy="0" r="2.6" fill="#B98A3E"/>
+      <circle cx="5" cy="0" r="2.6" fill="#B98A3E"/>
+      <path d="M-5 7c3 3 7 3 10 0" stroke="#B98A3E" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- 舱底 -->
+  <rect x="238" y="352" width="324" height="18" rx="9" fill="url(#clFloor)"/>
+
+  <!-- 取物口 -->
+  <rect x="266" y="392" width="130" height="58" rx="14" fill="#E9B79F"/>
+  <rect x="276" y="402" width="110" height="38" rx="10" fill="#4A3A34" opacity="0.75"/>
+
+  <!-- 摇杆与按钮 -->
+  <circle cx="470" cy="404" r="16" fill="#FFC6B8" stroke="#E39C8E" stroke-width="3"/>
+  <rect x="452" y="418" width="36" height="30" rx="8" fill="#F7A9A4"/>
+  <circle cx="540" cy="420" r="18" fill="#A8E6C3" stroke="#7FC9A5" stroke-width="3"/>
+  <text x="540" y="427" text-anchor="middle" font-size="14" fill="#3F6B55" font-family="sans-serif">GO</text>
+
+  <!-- 底座 -->
+  <rect x="214" y="470" width="372" height="30" rx="14" fill="#F2C0B5"/>
+</svg>
