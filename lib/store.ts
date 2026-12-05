@@ -119,7 +119,8 @@ export function updateData(
   mutator: (data: SiteData) => void | Promise<void>,
 ): Promise<SiteData> {
   const run = async () => {
-    const current = await getData();
+    /* 写之前必须读最新的，绝不能用缓存：否则会把别人刚写的数据覆盖掉 */
+    const current = supabaseConfigured() ? await readSupabase() : await readLocal();
     const draft = clone(current);
     await mutator(draft);
     if (supabaseConfigured()) await writeSupabase(draft);

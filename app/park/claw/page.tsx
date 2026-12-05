@@ -15,8 +15,8 @@ export default async function ClawPage() {
         i.type === "image" &&
         i.status !== "draft" &&
         (i.caption || "").trim() &&
-        /* 只用真实上传的照片，示例图不参与抽奖 */
-        (i.url || "").startsWith("/api/uploads/"),
+        /* 只用真实上传的照片（本地 /api/uploads/ 或 Supabase 存储），示例图 /demo/ 不参与 */
+        /\/uploads\//.test(i.url || ""),
     )
     .map((i) => ({
       id: i.id,
