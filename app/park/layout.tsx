@@ -6,6 +6,10 @@ import { IS_STATIC } from "@/lib/static";
 import StaticGuard from "@/components/StaticGuard";
 import { getData } from "@/lib/store";
 
+/* 数据实时来自数据库：不做静态预渲染 */
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 export default async function ParkLayout({
   children,
 }: {

@@ -11,11 +11,16 @@ export default async function MailboxPage() {
     .filter((l) => l.direction === "to_her")
     .sort((a, b) => (a.created_at < b.created_at ? 1 : -1));
 
+  /* 访客投进来的信，也摆到明面上 */
+  const fromHer: Letter[] = data.letters
+    .filter((l) => l.direction === "from_her")
+    .sort((a, b) => (a.created_at < b.created_at ? 1 : -1));
+
   return (
     <>
       <ZoneHero zone={zone} note={data.config.zone_notes?.[zone.id]} stat={`${toHer.length} 封给她的信`} />
       <div className="zone-body wrap">
-        <MailboxClient letters={toHer} />
+        <MailboxClient letters={toHer} fromHer={fromHer} />
       </div>
     </>
   );

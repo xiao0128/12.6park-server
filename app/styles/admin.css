@@ -742,3 +742,14 @@
   gap: 12px;
   flex-wrap: wrap;
 }
+
+.admin-ver {
+  margin-left: 10px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(194, 84, 61, 0.12);
+  color: #c2543d;
+  font-style: normal;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
