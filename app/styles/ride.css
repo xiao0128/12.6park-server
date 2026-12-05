@@ -1,0 +1,812 @@
+/* ==========================================================================
+   过山车 · 第一人称时光车厢
+   脚下是两条红轨 + 枕木，向地平线收束；两侧草地、树、湖面。
+   配色仍走全站的奶油 / 粉 / 薄荷 / 淡紫，只是把明度拉开做出景深。
+   ========================================================================== */
+
+.pov {
+  position: relative;
+  height: clamp(470px, 70vh, 680px);
+  margin: clamp(18px, 3vw, 34px) 0 clamp(26px, 4vw, 44px);
+  border-radius: 30px;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow: 0 40px 80px -50px rgba(90, 70, 60, 0.6);
+  background: #cfe6f5;
+}
+
+/* ------------------------------- 远景 ------------------------------- */
+.pov__sky {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    #b9dcf2 0%,
+    #d6ecfb 28%,
+    #eef7fd 44%,
+    #ffe9d2 52%,
+    #b9ddb2 58%,
+    #9ccf9c 100%
+  );
+}
+
+.pov__sun {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 46%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    50% 50% at 50% 50%,
+    rgba(255, 252, 235, 0.95) 0%,
+    rgba(255, 238, 205, 0.6) 30%,
+    rgba(255, 226, 200, 0) 68%
+  );
+  filter: blur(1px);
+}
+
+/* 湖面：横向的水带 + 一道阳光碎银 */
+.pov__lake {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  top: 30%;
+  height: 22%;
+  background:
+    radial-gradient(18% 60% at 50% 40%, rgba(255, 252, 235, 0.85), transparent 70%),
+    linear-gradient(180deg, #9fcbe4 0%, #b6dbee 55%, #cfe9f4 100%);
+  filter: saturate(0.95);
+}
+
+.pov__hills {
+  position: absolute;
+  left: -8%;
+  right: -8%;
+}
+
+.pov__hills--far {
+  top: 36%;
+  height: 20%;
+  background:
+    radial-gradient(46% 100% at 18% 100%, #c7e3c9 0%, #c7e3c9 58%, transparent 59%),
+    radial-gradient(40% 100% at 48% 100%, #d8e6c8 0%, #d8e6c8 56%, transparent 57%),
+    radial-gradient(48% 100% at 82% 100%, #c3ddca 0%, #c3ddca 60%, transparent 61%);
+  opacity: 0.9;
+}
+
+.pov__hills--near {
+  top: 45%;
+  height: 24%;
+  background:
+    radial-gradient(52% 100% at 12% 100%, #9fd2a8 0%, #9fd2a8 60%, transparent 61%),
+    radial-gradient(46% 100% at 42% 100%, #8ec99b 0%, #8ec99b 58%, transparent 59%),
+    radial-gradient(52% 100% at 78% 100%, #96cfa2 0%, #96cfa2 60%, transparent 61%),
+    radial-gradient(40% 100% at 96% 100%, #a6d6ae 0%, #a6d6ae 58%, transparent 59%);
+}
+
+/* 树：小球 + 树干，越远越小 */
+.pov__trees {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 38%;
+  height: 22%;
+}
+
+.pov__tree {
+  position: absolute;
+  bottom: 12%;
+  width: calc(14px * var(--s, 1));
+  height: calc(14px * var(--s, 1));
+  border-radius: 50% 50% 46% 46%;
+  background: radial-gradient(circle at 36% 30%, #86c79b, #4f9268);
+  box-shadow: 0 3px 6px rgba(60, 90, 70, 0.25);
+  animation: tree-sway 6s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+
+.pov__tree::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -0.55em;
+  width: 0.12em;
+  height: 0.58em;
+  transform: translateX(-50%);
+  background: #8a6a4e;
+  border-radius: 0 0 2px 2px;
+}
+
+@keyframes tree-sway {
+  0%,
+  100% {
+    transform: rotate(-1.5deg);
+  }
+  50% {
+    transform: rotate(1.5deg);
+  }
+}
+
+/* ------------------------------- 轨道 -------------------------------
+   一块向后倒下的平面，透视让两条轨道在地平线处收束。 */
+.pov__track {
+  position: absolute;
+  left: -50%;
+  right: -50%;
+  bottom: -18%;
+  height: 116%;
+  transform: perspective(760px) rotateX(54deg);
+  transform-origin: 50% 100%;
+  z-index: 2;
+}
+
+/* 远端淡出，避免一条硬边 */
+.pov__track::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 16%;
+  background: linear-gradient(180deg, #cfe6f5 0%, rgba(207, 230, 245, 0) 100%);
+  pointer-events: none;
+}
+
+/* 枕木：只在两条轨道之间 */
+.pov__ties {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    180deg,
+    #e2554d 0 1.4%,
+    rgba(226, 85, 77, 0) 1.4% 5.4%
+  );
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0 33%,
+    #000 33% 67%,
+    transparent 67% 100%
+  );
+  mask-image: linear-gradient(90deg, transparent 0 33%, #000 33% 67%, transparent 67% 100%);
+  animation: tie-rush 0.5s linear infinite;
+  opacity: 0.95;
+}
+
+/* 两条钢轨 */
+.pov__rails {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 0 32.4%,
+      #ff8f86 32.4% 34%,
+      #d94a44 34% 34.7%,
+      transparent 34.7% 65.3%,
+      #d94a44 65.3% 66%,
+      #ff9c93 66% 67.6%,
+      transparent 67.6% 100%
+    );
+  filter: drop-shadow(0 2px 3px rgba(140, 50, 40, 0.35));
+}
+
+/* 轨道上的一道光 */
+.pov__shine {
+  position: absolute;
+  left: 33%;
+  right: 33%;
+  top: 0;
+  height: 26%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), transparent);
+  opacity: 0.5;
+}
+
+@keyframes tie-rush {
+  to {
+    background-position: 0 100%;
+  }
+}
+
+/* 速度感：移动时明显加快 */
+.pov--ride .pov__ties {
+  animation-duration: 0.16s;
+}
+.is-moving .pov__ties {
+  animation-duration: 0.22s;
+}
+.pov--station .pov__ties {
+  animation-duration: 6s;
+}
+.pov--done .pov__ties {
+  animation-duration: 8s;
+}
+
+/* ------------------------------- 车头 ------------------------------- */
+.pov__car {
+  position: absolute;
+  left: 50%;
+  bottom: -2%;
+  width: min(460px, 66%);
+  height: 30%;
+  transform: translateX(-50%);
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* 车厢前沿：一条压暗的边，暗示自己正坐在车里 */
+.pov__nose {
+  position: absolute;
+  left: 50%;
+  bottom: -12%;
+  width: 120%;
+  height: 26%;
+  transform: translateX(-50%);
+  border-radius: 50% 50% 0 0 / 60% 60% 0 0;
+  background: linear-gradient(180deg, rgba(214, 120, 108, 0.28), rgba(120, 60, 52, 0.55));
+  filter: blur(0.5px);
+}
+
+/* 两侧护杆，把视线框起来 */
+.pov__bar {
+  display: none;
+}
+
+.pov__pig {
+  position: absolute;
+  left: 9%;
+  bottom: -4%;
+  width: 15%;
+  filter: drop-shadow(0 10px 14px rgba(100, 60, 50, 0.35));
+  animation: pov-bob 1.8s ease-in-out infinite;
+}
+
+.pov__bee {
+  position: absolute;
+  right: 11%;
+  bottom: 8%;
+  width: 9%;
+  filter: drop-shadow(0 8px 12px rgba(100, 60, 50, 0.3));
+  animation: pov-bob 1.3s ease-in-out infinite reverse;
+}
+
+@keyframes pov-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* 高速时整体轻微抖 */
+.pov--ride .pov__car,
+.is-moving .pov__car {
+  animation: car-shake 0.28s ease-in-out infinite;
+}
+
+@keyframes car-shake {
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0) rotate(0deg);
+  }
+  33% {
+    transform: translateX(-50%) translateY(2px) rotate(-0.3deg);
+  }
+  66% {
+    transform: translateX(-50%) translateY(-1px) rotate(0.3deg);
+  }
+}
+
+/* ------------------------------- 光门 ------------------------------- */
+.pov__portal {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 30%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) scale(0.1);
+  border-radius: 50%;
+  background: radial-gradient(
+    50% 50% at 50% 50%,
+    rgba(255, 255, 255, 1) 0%,
+    rgba(255, 238, 205, 0.95) 30%,
+    rgba(255, 196, 214, 0.6) 52%,
+    rgba(201, 178, 236, 0.3) 72%,
+    transparent 78%
+  );
+  opacity: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.pov__portal.is-on {
+  animation: portal-bloom 0.9s cubic-bezier(0.3, 0.8, 0.4, 1) forwards;
+}
+
+.pov__portal.is-on::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: #fff;
+  opacity: 0;
+  animation: portal-flash 0.9s ease-out forwards;
+}
+
+@keyframes portal-bloom {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.1) rotate(0deg);
+  }
+  55% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(2.6) rotate(20deg);
+  }
+}
+
+@keyframes portal-flash {
+  0%,
+  40% {
+    opacity: 0;
+  }
+  75% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ------------------------------- 文字卡 ------------------------------- */
+.pov__panel {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: min(440px, 88%);
+  padding: clamp(22px, 4vw, 32px);
+  transform: translate(-50%, -50%);
+  border-radius: 24px;
+  background: rgba(255, 252, 246, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 30px 60px -30px rgba(90, 60, 50, 0.6);
+  text-align: center;
+  z-index: 6;
+  animation: panel-in 0.6s cubic-bezier(0.34, 1.16, 0.64, 1) both;
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -46%) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.pov__eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.26em;
+  color: #b08a72;
+}
+
+.pov__question {
+  margin-top: 10px;
+  font-family: var(--f-brush);
+  font-size: clamp(23px, 3.2vw, 32px);
+  line-height: 1.45;
+  color: #4a3830;
+}
+
+.pov__hint {
+  margin-top: 8px;
+  font-family: var(--f-serif);
+  font-size: 13px;
+  color: #8d7160;
+}
+
+.pov__actions {
+  margin-top: 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.pov__go {
+  padding: 11px 30px;
+  border-radius: 999px;
+  font-family: var(--f-brush);
+  font-size: 17px;
+  color: #5b3327;
+  background: linear-gradient(180deg, #ffd9cf, #f7a99c);
+  box-shadow: 0 14px 26px -14px rgba(200, 110, 100, 0.85);
+  transition: transform 0.35s cubic-bezier(0.34, 1.3, 0.64, 1);
+}
+
+.pov__go:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+
+.pov__later {
+  font-size: 12.5px;
+  color: #8d7160;
+  border-bottom: 1px dashed rgba(141, 113, 96, 0.5);
+  padding-bottom: 2px;
+}
+
+/* ------------------------------- 到站 ------------------------------- */
+.pov__station {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.pov__station > * {
+  pointer-events: auto;
+}
+
+.pov__yearbox {
+  position: absolute;
+  left: 50%;
+  top: 6%;
+  transform: translateX(-50%);
+  text-align: center;
+  animation: yearbox-in 0.6s ease-out both;
+}
+
+@keyframes yearbox-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 10px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.pov__year {
+  font-family: var(--f-brush);
+  font-size: clamp(46px, 8vw, 84px);
+  line-height: 1;
+  color: #5a3f35;
+  text-shadow:
+    0 2px 0 rgba(255, 252, 245, 0.9),
+    0 0 18px rgba(255, 252, 245, 0.95),
+    0 10px 30px rgba(120, 80, 70, 0.35);
+}
+
+.pov__note {
+  margin-top: 4px;
+  font-family: var(--f-serif);
+  font-size: 12.5px;
+  color: #6d5347;
+  text-shadow: 0 1px 0 rgba(255, 252, 245, 0.9), 0 0 12px rgba(255, 252, 245, 0.9);
+}
+
+/* 悬在轨道上方的照片 */
+.pov__photos {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 30%;
+  padding: 6px 56px 12px;
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(8px, 1.6vw, 16px);
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  pointer-events: auto;
+}
+
+.pov__photos::-webkit-scrollbar {
+  display: none;
+}
+
+.pov__photo {
+  flex: 0 0 auto;
+  border: none;
+  text-align: left;
+  font: inherit;
+  cursor: zoom-in;
+  width: clamp(96px, 22vw, 140px);
+  padding: 6px 6px 22px;
+  background: #fffdf8;
+  border-radius: 4px;
+  box-shadow: 0 18px 32px -16px rgba(60, 40, 30, 0.75);
+  transform: rotate(calc((var(--i) - 1) * 3.2deg));
+  animation:
+    photo-in 0.55s ease-out both,
+    photo-float 5s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.1s), calc(0.5s + var(--i) * 0.3s);
+}
+
+.pov__photo img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 2px;
+  display: block;
+}
+
+.pov__photo-cap {
+  display: block;
+  margin-top: 5px;
+  font-family: var(--f-serif);
+  font-size: 9.5px;
+  line-height: 1.5;
+  color: #8d7160;
+  max-height: 2.9em;
+  overflow: hidden;
+}
+
+@keyframes photo-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) rotate(0deg) scale(0.94);
+  }
+}
+
+@keyframes photo-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -7px;
+  }
+}
+
+.pov__nophoto {
+  font-family: var(--f-serif);
+  font-size: 12px;
+  color: #fff6e8;
+  padding: 20px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+
+/* 左右箭头 */
+.pov__arrow {
+  position: absolute;
+  top: 52%;
+  transform: translateY(-50%);
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #6b5342;
+  background: rgba(255, 252, 246, 0.92);
+  border: 1px solid rgba(210, 186, 160, 0.75);
+  box-shadow: 0 16px 30px -18px rgba(0, 0, 0, 0.7);
+  transition: transform 0.3s cubic-bezier(0.34, 1.3, 0.64, 1), opacity 0.3s;
+}
+
+.pov__arrow i {
+  position: absolute;
+  bottom: -18px;
+  font-style: normal;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: rgba(255, 246, 232, 0.95);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  white-space: nowrap;
+}
+
+.pov__arrow:hover:not(:disabled) {
+  transform: translateY(-50%) scale(1.08);
+}
+
+.pov__arrow:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.pov__arrow--prev {
+  left: 18px;
+}
+
+.pov__arrow--next {
+  right: 18px;
+}
+
+.pov__dots {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+}
+
+.pov__dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 252, 246, 0.5);
+  transition: background 0.4s, transform 0.4s;
+}
+
+.pov__dots span.is-on {
+  background: #fffdf8;
+  transform: scale(1.5);
+}
+
+.pov__skip {
+  position: absolute;
+  right: 16px;
+  bottom: 12px;
+  z-index: 7;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: #6b5342;
+  background: rgba(255, 252, 246, 0.9);
+  border: 1px solid rgba(210, 186, 160, 0.7);
+}
+
+/* 换站时压暗一点，突出"在动" */
+.pov.is-moving .pov__station {
+  opacity: 0.15;
+  transition: opacity 0.3s;
+}
+
+/* 窄屏 */
+@media (max-width: 720px) {
+  .pov {
+    height: clamp(430px, 64vh, 540px);
+    border-radius: 22px;
+  }
+  .pov__car {
+    width: 86%;
+    height: 26%;
+  }
+  .pov__photo {
+    width: clamp(82px, 21vw, 108px);
+    padding: 5px 5px 18px;
+  }
+  .pov__photos {
+    gap: 8px;
+    top: 33%;
+  }
+  .pov__arrow {
+    width: 44px;
+    height: 44px;
+  }
+  .pov__arrow--prev {
+    left: 8px;
+  }
+  .pov__arrow--next {
+    right: 8px;
+  }
+  .pov__year {
+    font-size: 44px;
+  }
+}
+
+/* 尊重"减少动态" */
+@media (prefers-reduced-motion: reduce) {
+  .pov__ties,
+  .pov__tree,
+  .pov__pig,
+  .pov__bee,
+  .pov__photo,
+  .pov--ride .pov__car,
+  .is-moving .pov__car {
+    animation: none !important;
+  }
+}
+
+
+/* 站点照片：点开可放大、可翻页 */
+.pov__zoom {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+.pov__zoom-backdrop {
+  position: absolute;
+  inset: 0;
+  border: none;
+  background: rgba(28, 20, 16, 0.82);
+  backdrop-filter: blur(6px);
+}
+
+.pov__zoom-img {
+  position: relative;
+  max-width: min(92vw, 720px);
+  max-height: 72vh;
+  object-fit: contain;
+  border-radius: 10px;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8);
+  background: #1c1410;
+}
+
+.pov__zoom-cap {
+  position: relative;
+  margin-top: 12px;
+  max-width: min(92vw, 720px);
+  text-align: center;
+  font-family: var(--f-serif);
+  font-size: 13px;
+  line-height: 1.7;
+  color: #f6ead9;
+}
+
+.pov__zoom-nav {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: rgba(255, 253, 247, 0.16);
+  color: #fff8ee;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.pov__zoom-nav--prev {
+  left: 12px;
+}
+
+.pov__zoom-nav--next {
+  right: 12px;
+}
+
+.pov__zoom-count {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: rgba(255, 248, 238, 0.8);
+}
+
+.pov__zoom-x {
+  position: fixed;
+  right: 14px;
+  top: 14px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: rgba(255, 253, 247, 0.16);
+  color: #fff8ee;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+
+@media (max-width: 560px) {
+  .pov__photos {
+    top: 27%;
+    padding: 6px 54px 12px;
+    gap: 10px;
+  }
+  .pov__photo {
+    width: 44vw;
+    transform: none;
+  }
+  .pov__photo-cap {
+    max-height: 3.2em;
+  }
+}

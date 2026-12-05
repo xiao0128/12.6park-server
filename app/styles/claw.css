@@ -1,0 +1,408 @@
+/* ==========================================================================
+   抓娃娃机
+   ========================================================================== */
+
+.claw {
+  position: relative;
+  max-width: 430px;
+  margin: 0 auto;
+}
+
+/* 顶部状态条 */
+.claw__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(255, 253, 247, 0.92);
+  border: 1px solid rgba(192, 170, 149, 0.4);
+  font-family: var(--f-serif);
+  font-size: 12.5px;
+  color: #7f6553;
+}
+
+.claw__tries b {
+  font-family: var(--f-brush);
+  font-size: 18px;
+  color: var(--c-seal, #c2543d);
+}
+
+.claw__msg {
+  flex: 1;
+  text-align: right;
+  line-height: 1.5;
+}
+
+/* 机身 */
+.claw__cabinet {
+  position: relative;
+  padding: 12px;
+  border-radius: 26px;
+  background: linear-gradient(180deg, #ffd9d2 0%, #f7b9b0 100%);
+  box-shadow:
+    0 30px 60px -34px rgba(150, 90, 80, 0.6),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+}
+
+.claw__glass {
+  position: relative;
+  aspect-ratio: 1 / 0.92;
+  border-radius: 18px;
+  overflow: hidden;
+  background:
+    linear-gradient(155deg, rgba(255, 255, 255, 0.95) 0%, rgba(234, 246, 255, 0.75) 45%, rgba(214, 236, 247, 0.85) 100%);
+  box-shadow: inset 0 0 0 2px rgba(240, 201, 190, 0.9);
+}
+
+/* 玻璃反光 */
+.claw__glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.55) 0 18%, transparent 32% 100%);
+  pointer-events: none;
+}
+
+/* 顶轨 */
+.claw__rail {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 16px;
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #f0d3c6, #e2bcae);
+}
+
+/* 爪子 */
+.claw__head {
+  position: absolute;
+  left: var(--x, 50%);
+  top: calc(14px + (100% - 132px) * var(--depth, 0));
+  transform: translateX(-50%);
+  transition:
+    left 0.55s cubic-bezier(0.35, 0.1, 0.3, 1),
+    top 0.85s cubic-bezier(0.42, 0, 0.5, 1);
+  will-change: left, top;
+}
+
+.claw__knob {
+  display: block;
+  width: 34px;
+  height: 20px;
+  margin: 0 auto;
+  border-radius: 8px;
+  background: #ffc6b8;
+  box-shadow: inset 0 -3px 0 rgba(200, 120, 105, 0.35);
+}
+
+.claw__arms {
+  display: block;
+  position: relative;
+  width: 46px;
+  height: 40px;
+  margin: 0 auto;
+}
+
+.claw__arms i {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 4px;
+  height: 34px;
+  border-radius: 2px;
+  background: #d9a99c;
+  transform-origin: 50% 0;
+  transition: transform 0.35s ease;
+}
+.claw__arms i:nth-child(1) {
+  transform: translateX(-50%) rotate(0deg);
+}
+.claw__arms i:nth-child(2) {
+  transform: translateX(-50%) rotate(-16deg) translateY(2px);
+  height: 30px;
+}
+.claw__arms i:nth-child(3) {
+  transform: translateX(-50%) rotate(16deg);
+  height: 30px;
+}
+
+.claw__arms.is-closed i:nth-child(1) {
+  transform: translateX(-50%) rotate(0deg) scaleY(0.8);
+}
+.claw__arms.is-closed i:nth-child(2) {
+  transform: translateX(-50%) rotate(-4deg) translateY(2px);
+}
+.claw__arms.is-closed i:nth-child(3) {
+  transform: translateX(-50%) rotate(4deg);
+}
+
+/* 抓在爪子里的娃娃 */
+.claw__held {
+  position: absolute;
+  left: 50%;
+  top: 44px;
+  width: 46px;
+  height: 46px;
+  transform: translateX(-50%);
+  animation: held-bob 1.6s ease-in-out infinite;
+}
+
+@keyframes held-bob {
+  0%,
+  100% {
+    transform: translateX(-50%) rotate(-4deg);
+  }
+  50% {
+    transform: translateX(-50%) rotate(4deg);
+  }
+}
+
+/* 娃娃堆 */
+.claw__floor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 42%;
+}
+
+.claw__doll {
+  position: absolute;
+  left: var(--x, 50%);
+  bottom: calc(16px + var(--y, 0px));
+  width: 52px;
+  height: 52px;
+  transform: translateX(-50%) rotate(var(--r, 0deg));
+  filter: drop-shadow(0 4px 6px rgba(160, 120, 110, 0.25));
+  transition: transform 0.25s;
+}
+
+/* 取物口 */
+.claw__chute {
+  position: absolute;
+  left: 6%;
+  bottom: 0;
+  width: 24%;
+  height: 12%;
+  border-radius: 10px 10px 0 0;
+  background: linear-gradient(180deg, #4a3a34, #2e2420);
+  opacity: 0.85;
+}
+
+/* 操作台 */
+.claw__deck {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.claw__btn,
+.claw__go {
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: #fff7ee;
+  border: 1px solid rgba(214, 176, 150, 0.8);
+  color: #7d5a48;
+  box-shadow: 0 8px 16px -10px rgba(120, 80, 60, 0.7);
+}
+
+.claw__btn {
+  width: 56px;
+  height: 46px;
+  font-size: 20px;
+  touch-action: none;
+}
+
+.claw__btn:active {
+  background: #ffe6d6;
+}
+
+.claw__go {
+  width: 96px;
+  height: 46px;
+  font-family: var(--f-brush);
+  font-size: 18px;
+  background: linear-gradient(180deg, #ffd9cf, #f7a99c);
+  color: #5b3327;
+}
+
+.claw__go:disabled {
+  opacity: 0.5;
+}
+
+.claw__hint {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 11.5px;
+  color: #9a7f68;
+  letter-spacing: 0.06em;
+}
+
+/* 结果提示 */
+.claw__retry {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 13px;
+  color: #8a6b56;
+}
+
+.claw__retry button {
+  margin-left: 8px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #fff7ee;
+  border: 1px solid rgba(214, 176, 150, 0.8);
+  font-size: 12px;
+  color: #7d5a48;
+}
+
+/* 奖品卡 */
+.claw__prize {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(330px, 86%);
+  transform: translate(-50%, -50%);
+  padding: 18px 18px 16px;
+  border-radius: 22px;
+  background: rgba(255, 252, 246, 0.98);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 30px 60px -26px rgba(90, 60, 50, 0.7);
+  text-align: center;
+  z-index: 5;
+  animation: claw-pop 0.5s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+}
+
+@keyframes claw-pop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -46%) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.claw__prize-kicker {
+  font-size: 11px;
+  letter-spacing: 0.26em;
+  color: #b08a72;
+}
+
+.claw__prize-photo {
+  margin: 10px auto 0;
+  width: 76%;
+  padding: 6px 6px 8px;
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: 0 12px 24px -14px rgba(90, 60, 50, 0.7);
+  transform: rotate(-1.5deg);
+}
+
+.claw__prize-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 2px;
+  display: block;
+}
+
+.claw__prize-cap {
+  margin-top: 10px;
+  font-family: var(--f-serif);
+  font-size: 13px;
+  line-height: 1.7;
+  color: #6d5347;
+}
+
+.claw__prize-zone {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: #a58a74;
+}
+
+.claw__prize-actions {
+  margin-top: 14px;
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* 窄屏 */
+@media (max-width: 560px) {
+  .claw {
+    max-width: none;
+  }
+  .claw__doll {
+    width: 44px;
+    height: 44px;
+  }
+  .claw__bar {
+    font-size: 11.5px;
+    padding: 8px 12px;
+  }
+  .claw__go {
+    width: 84px;
+    font-size: 16px;
+  }
+}
+
+
+/* 下爪瞄准线：看得到会落在哪一格 */
+.claw__guide {
+  position: absolute;
+  top: 26px;
+  bottom: 0;
+  width: 0;
+  border-left: 1px dashed rgba(200, 140, 120, 0.45);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/* 祝福类奖品 */
+.claw__prize--bless {
+  background: linear-gradient(180deg, #fffaf1 0%, #fff3e4 100%);
+}
+
+.claw__bless {
+  margin: 18px 6px 6px;
+  font-family: var(--f-serif);
+  font-size: 15px;
+  line-height: 2;
+  color: #6d5347;
+}
+
+
+/* 手机上把整台机器压紧一些，保证「下爪」按钮不被底部导航挡住 */
+@media (max-width: 560px) {
+  .claw {
+    padding-bottom: calc(86px + env(safe-area-inset-bottom));
+  }
+  .claw__glass {
+    aspect-ratio: 1 / 0.72;
+  }
+  .claw__cabinet {
+    padding: 10px;
+  }
+  .claw__deck {
+    margin-top: 10px;
+  }
+  .claw__btn {
+    width: 52px;
+    height: 44px;
+  }
+  .claw__go {
+    width: 88px;
+    height: 44px;
+  }
+}

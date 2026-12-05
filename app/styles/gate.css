@@ -1,0 +1,538 @@
+/* ==========================================================================
+   入园大门
+   ========================================================================== */
+
+.gate {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 80% at 50% -10%, #fffaf0 0%, #fdf0e0 42%, #f9e4d6 100%);
+}
+
+.gate__glow {
+  position: absolute;
+  inset: -10% -20% auto -20%;
+  height: 70vh;
+  background:
+    radial-gradient(46% 60% at 26% 30%, rgba(255, 233, 184, 0.75), transparent 70%),
+    radial-gradient(40% 55% at 76% 22%, rgba(255, 217, 210, 0.7), transparent 72%),
+    radial-gradient(50% 60% at 50% 60%, rgba(230, 220, 245, 0.55), transparent 75%);
+  filter: blur(10px);
+  pointer-events: none;
+}
+
+/* 花瓣 */
+.gate__petals {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.petal {
+  position: absolute;
+  top: -8vh;
+  background-image: url("/illust/petal.svg");
+  background-size: contain;
+  background-repeat: no-repeat;
+  animation-name: petal-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+@keyframes petal-fall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(var(--sway, 30px), 55vh, 0) rotate(180deg);
+  }
+  100% {
+    transform: translate3d(0, 118vh, 0) rotate(360deg);
+  }
+}
+
+/* 品牌行 */
+.gate__brand {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 22px clamp(18px, 4vw, 44px);
+  font-family: var(--f-brush);
+  font-size: 16px;
+  letter-spacing: 0.14em;
+  color: var(--c-brown);
+}
+
+.gate__brand img {
+  border-radius: 10px;
+  box-shadow: var(--sh-card);
+}
+
+/* 主布局 */
+.gate__inner {
+  position: relative;
+  z-index: 3;
+  flex: 1;
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 clamp(18px, 4vw, 44px) 40px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(360px, 0.92fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+  transition:
+    opacity 1s var(--ease-soft),
+    transform 1s var(--ease-soft),
+    filter 1s var(--ease-soft);
+}
+
+.gate.is-opening .gate__inner {
+  opacity: 0;
+  transform: scale(1.02) translateY(-10px);
+  filter: blur(6px);
+}
+
+/* 左侧插画 */
+.gate__artcol {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 1.6vw, 20px);
+}
+
+.gate__art {
+  position: relative;
+  padding: clamp(8px, 1.4vw, 16px);
+  border-radius: 40px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.7), rgba(255, 246, 233, 0.3));
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: var(--sh-lift);
+  overflow: visible;
+}
+
+.gate__artimg {
+  width: 100%;
+  max-height: 56vh;
+  object-fit: cover;
+  border-radius: 32px;
+  display: block;
+}
+
+.gate__quote {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding-left: clamp(10px, 2vw, 26px);
+  font-family: var(--f-serif);
+  font-size: clamp(12.5px, 1.15vw, 14.5px);
+  line-height: 2;
+  color: #8a6c55;
+}
+
+.gate__quote-mark {
+  font-family: var(--f-brush);
+  font-size: 32px;
+  color: var(--c-seal);
+  opacity: 0.5;
+  line-height: 0.9;
+}
+
+/* 右侧票券 */
+.gate__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  animation: fade-up 0.9s var(--ease-soft) both;
+}
+
+.ticket {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 96px;
+  border-radius: 22px;
+  background:
+    linear-gradient(175deg, #fffdf6 0%, #fff8ea 48%, #fdf1dd 100%);
+  border: 1px solid rgba(196, 170, 140, 0.45);
+  box-shadow:
+    0 34px 70px -34px rgba(122, 88, 62, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transform: rotate(-1.2deg);
+  transition: transform 0.8s var(--ease-butter), box-shadow 0.6s;
+}
+
+.ticket:hover {
+  transform: rotate(0deg) translateY(-3px);
+  box-shadow: 0 44px 80px -36px rgba(122, 88, 62, 0.5);
+}
+
+.ticket.is-shake {
+  animation: ticket-shake 0.45s ease-in-out;
+}
+
+@keyframes ticket-shake {
+  0%, 100% { transform: rotate(-1.2deg) translateX(0); }
+  20% { transform: rotate(-1.2deg) translateX(-9px); }
+  45% { transform: rotate(-1.2deg) translateX(7px); }
+  70% { transform: rotate(-1.2deg) translateX(-4px); }
+}
+
+.ticket__body {
+  padding: clamp(22px, 2.6vw, 32px) clamp(20px, 2.6vw, 30px);
+  position: relative;
+}
+
+.ticket__body::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(200, 176, 148, 0.4);
+  border-radius: 14px;
+  pointer-events: none;
+}
+
+.ticket__kicker {
+  font-size: 10.5px;
+  letter-spacing: 0.3em;
+  color: var(--c-brown-faint);
+  text-transform: uppercase;
+}
+
+.ticket__name {
+  font-size: clamp(42px, 5.4vw, 62px);
+  line-height: 1.1;
+  color: var(--c-ink);
+  margin-top: 10px;
+}
+
+.ticket__title {
+  margin-top: 6px;
+  font-family: var(--f-serif);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  color: var(--c-brown-soft);
+}
+
+.ticket__rule {
+  height: 1px;
+  margin: 18px 0 16px;
+  background-image: linear-gradient(90deg, rgba(196, 170, 140, 0.65) 0 6px, transparent 6px 12px);
+  background-size: 12px 1px;
+}
+
+.ticket__meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+
+.ticket__meta dt {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: var(--c-brown-faint);
+}
+
+.ticket__meta dd {
+  margin: 3px 0 0;
+  font-family: var(--f-serif);
+  font-size: 13.5px;
+  color: var(--c-ink);
+  letter-spacing: 0.04em;
+}
+
+.ticket__welcome {
+  margin-top: 18px;
+  font-family: var(--f-serif);
+  font-size: 13px;
+  line-height: 1.95;
+  color: #7e6350;
+}
+
+.ticket__stub {
+  position: relative;
+  border-left: 1.5px dashed rgba(196, 170, 140, 0.75);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 18px 8px;
+  background: linear-gradient(180deg, rgba(255, 249, 238, 0.5), rgba(249, 236, 215, 0.75));
+  border-radius: 0 22px 22px 0;
+}
+
+.ticket__stub::before,
+.ticket__stub::after {
+  content: "";
+  position: absolute;
+  left: -7px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #fbecd9;
+  border: 1px solid rgba(196, 170, 140, 0.45);
+}
+
+.ticket__stub::before { top: -7px; }
+.ticket__stub::after { bottom: -7px; }
+
+.ticket__no {
+  font-family: var(--f-serif);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  color: var(--c-brown-soft);
+  writing-mode: vertical-rl;
+}
+
+.ticket__bars {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  height: 46px;
+}
+
+.ticket__bars i {
+  display: block;
+  height: 100%;
+  background: rgba(107, 85, 69, 0.55);
+  border-radius: 1px;
+}
+
+.ticket__stubword {
+  font-size: 8px;
+  letter-spacing: 0.18em;
+  color: var(--c-brown-faint);
+  text-transform: uppercase;
+  writing-mode: vertical-rl;
+}
+
+/* 口令表单 */
+.gate-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 4px;
+}
+
+.gate-form__label {
+  font-family: var(--f-serif);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: var(--c-brown);
+}
+
+.gate-form__field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 7px 7px 20px;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(196, 170, 140, 0.55);
+  box-shadow: var(--sh-card), inset 0 1px 0 #fff;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.gate-form__field:focus-within {
+  border-color: rgba(220, 174, 108, 0.9);
+  box-shadow: 0 0 0 4px rgba(255, 233, 184, 0.45), var(--sh-card);
+}
+
+.gate-form__field.is-error {
+  border-color: rgba(194, 84, 61, 0.7);
+  box-shadow: 0 0 0 4px rgba(194, 84, 61, 0.1);
+}
+
+.gate-form__field input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font-size: 17px;
+  letter-spacing: 0.36em;
+  color: var(--c-ink);
+  outline: none;
+  padding: 8px 0;
+}
+
+.gate-form__field input::placeholder {
+  color: rgba(160, 136, 112, 0.5);
+  letter-spacing: 0.28em;
+}
+
+.gate-form__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 24px;
+  border-radius: var(--r-pill);
+  background: linear-gradient(180deg, #ffd9cf, #f3b3a2);
+  color: #5c3229;
+  font-size: 14.5px;
+  letter-spacing: 0.14em;
+  border: 1px solid rgba(236, 167, 156, 0.8);
+  box-shadow: 0 10px 22px -12px rgba(194, 84, 61, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  transition: transform 0.35s var(--ease-butter), filter 0.3s;
+  white-space: nowrap;
+}
+
+.gate-form__btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+}
+
+.gate-form__btn:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.gate-form__msg {
+  min-height: 20px;
+  font-size: 12.5px;
+  letter-spacing: 0.03em;
+  padding-left: 6px;
+}
+
+.gate-form__msg .is-err {
+  color: var(--c-seal);
+}
+
+.gate-form__msg .is-tip {
+  color: var(--c-brown-faint);
+}
+
+.gate-form--authed {
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.gate-form__authedline {
+  font-family: var(--f-serif);
+  font-size: 13.5px;
+  color: var(--c-brown);
+}
+
+/* 站在画里的角色 */
+.gate__characters {
+  position: absolute;
+  z-index: 2;
+  left: 4%;
+  bottom: -18px;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.gate__characters img:first-child {
+  width: clamp(84px, 9.5vw, 138px);
+  height: auto;
+  animation: floaty 7s ease-in-out infinite;
+  filter: drop-shadow(0 12px 18px rgba(140, 110, 90, 0.2));
+}
+
+.gate__characters img:last-child {
+  width: clamp(58px, 6.4vw, 96px);
+  height: auto;
+  margin-bottom: 30px;
+  animation: floaty 6s ease-in-out infinite -1.6s;
+  filter: drop-shadow(0 10px 16px rgba(140, 110, 90, 0.18));
+}
+
+/* 入场的“门” */
+.gate__door {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  pointer-events: none;
+  display: flex;
+}
+
+.gate__door span {
+  flex: 1;
+  background: linear-gradient(90deg, #fff8ec, #fdeedb);
+  transform: scaleX(0);
+  transition: transform 1.05s var(--ease-soft);
+}
+
+.gate__door span:first-child {
+  transform-origin: left center;
+}
+
+.gate__door span:last-child {
+  transform-origin: right center;
+  background: linear-gradient(270deg, #fff8ec, #fdeedb);
+}
+
+.gate.is-opening .gate__door span {
+  transform: scaleX(1);
+}
+
+/* 响应式 */
+@media (max-width: 980px) {
+  .gate__inner {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding-bottom: 60px;
+    align-items: start;
+  }
+  .gate__artcol {
+    order: 2;
+  }
+  .gate__art {
+    border-radius: 30px;
+  }
+  .gate__artimg {
+    border-radius: 24px;
+    max-height: none;
+  }
+  .gate__panel {
+    order: 1;
+  }
+  .gate__characters {
+    left: 6%;
+    bottom: -14px;
+  }
+  .gate__characters img:first-child {
+    width: 92px;
+  }
+  .gate__characters img:last-child {
+    width: 62px;
+    margin-bottom: 22px;
+  }
+}
+
+@media (max-width: 560px) {
+  .ticket {
+    grid-template-columns: 1fr;
+    transform: rotate(-0.8deg);
+  }
+  .ticket__stub {
+    border-left: 0;
+    border-top: 1.5px dashed rgba(196, 170, 140, 0.75);
+    border-radius: 0 0 22px 22px;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 12px 18px;
+  }
+  .ticket__stub::before { left: -7px; top: -7px; }
+  .ticket__stub::after { left: auto; right: -7px; top: -7px; bottom: auto; }
+  .ticket__no,
+  .ticket__stubword { writing-mode: horizontal-tb; }
+  .ticket__stubword { display: none; }
+  .ticket__bars { height: 26px; }
+  .ticket__meta { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .gate__quote { display: none; }
+  .gate__characters { left: 4%; bottom: -10px; }
+  .gate__characters img:first-child { width: 76px; }
+  .gate__characters img:last-child { width: 52px; margin-bottom: 18px; }
+  .gate-form__field input { font-size: 16px; letter-spacing: 0.28em; }
+}

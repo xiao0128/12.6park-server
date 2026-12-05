@@ -1,0 +1,653 @@
+/* ==========================================================================
+   烟花广场 · 小猪与小蜜蜂的小舞台
+   角色直接用设定图（public/illust/pig.png / bee.png），
+   动画只改变 position / float / rotation，绝不重绘角色本身。
+   ========================================================================== */
+
+/* ---------------- 可拖动的互动气泡 ---------------- */
+.pet {
+  position: fixed;
+  z-index: 45;
+  width: clamp(238px, 22vw, 320px);
+  touch-action: none;
+  user-select: none;
+  transition: opacity 0.3s;
+}
+
+/* 展开菜单时压暗背景，突出选项 */
+.pet__scrim {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: rgba(22, 17, 32, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s;
+}
+
+.pet.is-open .pet__scrim {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* 角色直接浮在夜空上：没有底板、没有投影 */
+.pet .clay-stage.pet__stage {
+  width: 100%;
+  aspect-ratio: 26 / 17;
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+  overflow: visible;
+  isolation: auto;
+  cursor: grab;
+}
+
+.pet__stage:active {
+  cursor: grabbing;
+}
+
+.pet .pet__stage::after {
+  display: none;
+}
+
+.pet__caption {
+  position: absolute;
+  left: 50%;
+  bottom: -20px;
+  transform: translateX(-50%);
+  width: 92%;
+  text-align: center;
+  font-family: var(--f-serif);
+  font-size: 10.5px;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  color: rgba(255, 246, 232, 0.72);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+
+/* 气泡开关 */
+.pet__hub {
+  position: absolute;
+  right: -44px;
+  bottom: 6px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #7a5f4a;
+  background: rgba(255, 251, 244, 0.94);
+  border: 1px solid rgba(214, 190, 164, 0.9);
+  box-shadow: 0 10px 22px -12px rgba(0, 0, 0, 0.7);
+  transition: transform 0.35s cubic-bezier(0.34, 1.3, 0.64, 1), background 0.3s;
+}
+
+.pet__hub:hover {
+  transform: translateY(-2px);
+}
+
+.pet__hub.is-open {
+  background: linear-gradient(180deg, #ffd9cf, #f7b8a8);
+  color: #5c3229;
+}
+
+/* 扇形选项 */
+.pet__fan {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.pet__opt,
+.pet__auto {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+  color: #5c4433;
+  background: rgba(255, 251, 244, 0.96);
+  border: 1px solid rgba(214, 190, 164, 0.85);
+  box-shadow: 0 12px 24px -14px rgba(0, 0, 0, 0.75);
+  transition:
+    transform 0.38s cubic-bezier(0.34, 1.3, 0.64, 1),
+    opacity 0.28s,
+    background 0.3s;
+  white-space: nowrap;
+}
+
+.pet__opt {
+  width: 46px;
+  height: 46px;
+  padding: 0 3px;
+  font-size: 10px;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.pet__auto {
+  width: 46px;
+  height: 46px;
+}
+
+.pet__opt:hover,
+.pet__auto:hover {
+  background: #fff3e4;
+}
+
+.pet__opt.is-active {
+  background: linear-gradient(180deg, #ffd9cf, #f7b8a8);
+  border-color: rgba(236, 167, 156, 0.95);
+  color: #4a2f24;
+}
+
+.pet__auto.is-on {
+  background: linear-gradient(180deg, #d8f0e2, #b7e3c9);
+  color: #2f5341;
+}
+
+/* 从开关拉出来的细线 */
+.pet__spoke {
+  position: absolute;
+  height: 1px;
+  transform-origin: 0 50%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 246, 232, 0.75),
+    rgba(255, 246, 232, 0.15)
+  );
+  transition: opacity 0.3s;
+}
+
+/* 舞台：圆角浅奶油色的取景框 */
+.clay-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 26 / 17;
+  border-radius: 26px;
+  background:
+    radial-gradient(120% 92% at 50% 4%, #fffdf7 0%, #fff7ec 52%, #fdeede 100%);
+  box-shadow:
+    0 30px 60px -32px rgba(0, 0, 0, 0.6),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.7),
+    inset 0 -24px 40px -34px rgba(190, 150, 120, 0.5);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* 地面暖光 */
+.clay-stage::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 32%;
+  background: radial-gradient(
+    62% 100% at 50% 108%,
+    #ffe8d5 0%,
+    rgba(255, 232, 213, 0.55) 46%,
+    rgba(255, 240, 228, 0) 78%
+  );
+  pointer-events: none;
+}
+
+/* ------------------------------- 小猪 ------------------------------- */
+.cl-pig {
+  position: absolute;
+  left: 46%;
+  bottom: 6%;
+  width: 35%;
+  height: auto;
+  transform: translateX(-50%) rotate(var(--pr, 0deg)) scale(var(--ps, 1));
+  transform-origin: 50% 92%;
+  transition:
+    transform 1.05s cubic-bezier(0.34, 1.16, 0.64, 1),
+    left 1.05s cubic-bezier(0.34, 1.16, 0.64, 1),
+    bottom 1.05s cubic-bezier(0.34, 1.16, 0.64, 1);
+  filter: drop-shadow(0 14px 12px rgba(150, 100, 90, 0.18));
+  z-index: 2;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* ------------------------------ 小蜜蜂 ------------------------------ */
+.cl-bee {
+  position: absolute;
+  left: 72%;
+  top: 38%;
+  width: 15%;
+  height: auto;
+  transform: translate(-50%, -50%) scale(var(--bs, 1)) rotate(var(--br, 0deg));
+  transform-origin: 50% 55%;
+  transition:
+    left 0.95s cubic-bezier(0.34, 1.16, 0.64, 1),
+    top 0.95s cubic-bezier(0.34, 1.16, 0.64, 1),
+    transform 0.95s cubic-bezier(0.34, 1.16, 0.64, 1);
+  filter: drop-shadow(0 10px 10px rgba(150, 100, 90, 0.16));
+  z-index: 3;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* 呼吸 / 悬浮：只做轻微位移，不改变角色造型 */
+.cl-pig__breathe {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: pig-breathe 4.2s ease-in-out infinite;
+  transform-origin: 50% 96%;
+}
+.cl-bee__float {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: bee-float 3.2s ease-in-out infinite;
+  transform-origin: 50% 60%;
+}
+
+/* ------------------------------ 各种互动 ------------------------------ */
+
+/* 待在一起 */
+.clay-stage[data-scene="idle"] .cl-bee {
+  left: 73%;
+  top: 36%;
+  --br: -4deg;
+}
+.clay-stage[data-scene="idle"] .cl-bee__float {
+  animation: bee-float 3.4s ease-in-out infinite;
+}
+
+/* 停在耳朵上 */
+.clay-stage[data-scene="ear"] .cl-bee {
+  left: 37.5%;
+  top: 28%;
+  --bs: 0.5;
+  --br: -16deg;
+}
+.clay-stage[data-scene="ear"] .cl-bee__float {
+  animation: bee-perch 2.8s ease-in-out infinite;
+}
+.clay-stage[data-scene="ear"] .cl-pig__breathe {
+  animation: pig-breathe 3.6s ease-in-out infinite, pig-tilt 3.6s ease-in-out infinite;
+}
+
+/* 落在鼻尖上 */
+.clay-stage[data-scene="nose"] .cl-bee {
+  left: 46.5%;
+  top: 44%;
+  --bs: 0.4;
+  --br: 0deg;
+}
+.clay-stage[data-scene="nose"] .cl-bee__float {
+  animation: bee-bob-small 2.4s ease-in-out infinite;
+}
+.clay-stage[data-scene="nose"] .cl-pig__breathe {
+  animation: pig-squint 2.6s ease-in-out infinite;
+}
+
+/* 吹气 */
+.clay-stage[data-scene="blow"] .cl-bee {
+  left: 76%;
+  top: 30%;
+  --bs: 0.62;
+  --br: 8deg;
+}
+.clay-stage[data-scene="blow"] .cl-pig__breathe {
+  animation: pig-puff 3.6s ease-in-out infinite;
+}
+.clay-stage[data-scene="blow"] .cl-bee__float {
+  animation: bee-pushed 3.6s ease-in-out infinite;
+}
+.clay-stage[data-scene="blow"] .cl-puff {
+  animation: puff 3.6s ease-out infinite;
+}
+
+/* 绕圈飞：轨迹由 JS 实时计算（见 FinalePair.tsx） */
+.clay-stage[data-scene="orbit"] .cl-bee {
+  left: 46%;
+  top: 56%;
+  --bs: 0.62;
+}
+.clay-stage[data-scene="orbit"] .cl-bee.is-orbiting {
+  transition: none;
+}
+
+/* 躺下依偎 */
+.clay-stage[data-scene="snuggle"] .cl-pig {
+  --pr: -12deg;
+  --ps: 1.04;
+  bottom: 2%;
+}
+.clay-stage[data-scene="snuggle"] .cl-bee {
+  left: 52%;
+  top: 70%;
+  --bs: 0.5;
+  --br: 18deg;
+}
+.clay-stage[data-scene="snuggle"] .cl-pig__breathe {
+  animation: pig-breathe 5.4s ease-in-out infinite;
+}
+.clay-stage[data-scene="snuggle"] .cl-bee__float {
+  animation: bee-rest 5.4s ease-in-out infinite;
+}
+.clay-stage[data-scene="snuggle"] .cl-hearts {
+  opacity: 1;
+}
+
+/* 捉迷藏 */
+.clay-stage[data-scene="hide"] .cl-bee {
+  left: 46%;
+  top: 62%;
+  --bs: 0.52;
+  z-index: 1;
+  animation: bee-hide 7.4s ease-in-out infinite;
+}
+
+/* ------------------------------ 特效 ------------------------------ */
+
+/* 吹出来的那口气 */
+.cl-puff {
+  position: absolute;
+  left: 49%;
+  top: 46%;
+  width: 4%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    50% 50% at 50% 50%,
+    rgba(255, 255, 255, 0.95),
+    rgba(255, 255, 255, 0) 70%
+  );
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* 爱心 */
+.cl-hearts {
+  position: absolute;
+  left: 52%;
+  top: 40%;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  z-index: 4;
+  pointer-events: none;
+}
+.cl-hearts i {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  background: #ffb3c7;
+  transform: rotate(45deg);
+  border-radius: 2px;
+  animation: heart-up 3.8s ease-in-out infinite;
+}
+.cl-hearts i::before,
+.cl-hearts i::after {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ffb3c7;
+}
+.cl-hearts i::before {
+  left: -4.5px;
+}
+.cl-hearts i::after {
+  top: -4.5px;
+}
+.cl-hearts i:nth-child(1) {
+  left: -46px;
+  top: 6px;
+  animation-delay: 0s;
+}
+.cl-hearts i:nth-child(2) {
+  left: 2px;
+  top: -6px;
+  animation-delay: 1.2s;
+}
+.cl-hearts i:nth-child(3) {
+  left: 40px;
+  top: 8px;
+  animation-delay: 2.3s;
+}
+
+/* ------------------------------ 文字与按钮 ------------------------------ */
+.clay-caption {
+  font-family: var(--f-serif);
+  font-size: 11px;
+  line-height: 1.7;
+  letter-spacing: 0.04em;
+  color: #7d6452;
+  min-height: 1.7em;
+  text-align: center;
+  transition: opacity 0.4s;
+}
+
+.clay-scenes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+}
+
+.clay-scenes button {
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: #5c4433;
+  background: rgba(255, 252, 246, 0.92);
+  border: 1px solid rgba(210, 186, 160, 0.7);
+  box-shadow: 0 4px 10px -6px rgba(0, 0, 0, 0.5);
+  transition: background 0.3s, color 0.3s, transform 0.3s;
+}
+
+.clay-scenes button:hover {
+  transform: translateY(-1px);
+}
+
+.clay-scenes button.is-active {
+  color: #4a2f24;
+  background: linear-gradient(180deg, #ffd9cf, #f7b8a8);
+  border-color: rgba(236, 167, 156, 0.9);
+}
+
+/* ------------------------------ 关键帧 ------------------------------ */
+@keyframes pig-breathe {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-0.6%) scale(1.012, 0.995);
+  }
+}
+
+@keyframes pig-tilt {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  50% {
+    rotate: -2.4deg;
+  }
+}
+
+@keyframes pig-squint {
+  0%,
+  86%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  93% {
+    transform: translateY(0.4%) scale(1.004, 0.99);
+  }
+}
+
+@keyframes pig-puff {
+  0%,
+  48%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  66% {
+    transform: translateY(-1%) scale(1.035, 1.02);
+  }
+}
+
+@keyframes bee-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-6%) rotate(2.5deg);
+  }
+}
+
+@keyframes bee-perch {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-3%) rotate(1.5deg);
+  }
+}
+
+@keyframes bee-bob-small {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4%);
+  }
+}
+
+@keyframes bee-pushed {
+  0%,
+  50% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  72% {
+    transform: translate(6%, -9%) rotate(9deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+
+@keyframes bee-rest {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(1.5%) scale(1.02);
+  }
+}
+
+@keyframes bee-hide {
+  0%,
+  8%,
+  92%,
+  100% {
+    left: 46%;
+  }
+  22%,
+  32% {
+    left: 24%;
+  }
+  46% {
+    left: 46%;
+  }
+  62%,
+  72% {
+    left: 68%;
+  }
+  84% {
+    left: 46%;
+  }
+}
+
+@keyframes puff {
+  0%,
+  48% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  58% {
+    opacity: 0.8;
+  }
+  86% {
+    transform: scale(7);
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes heart-up {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) rotate(45deg) scale(0.5);
+  }
+  30% {
+    opacity: 0.95;
+    transform: translateY(-14px) rotate(45deg) scale(0.8);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-52px) rotate(45deg) scale(0.6);
+  }
+}
+
+/* 窄屏 */
+@media (max-width: 640px) {
+  .pet {
+    width: 212px;
+  }
+  .pet__opt {
+    width: 40px;
+    height: 40px;
+    font-size: 9px;
+  }
+  .pet__auto {
+    width: 40px;
+    height: 40px;
+    font-size: 9px;
+  }
+  .pet__hub {
+    width: 34px;
+    height: 34px;
+  }
+  .pet__caption {
+    display: none;
+  }
+  .pet__hub {
+    right: -34px;
+  }
+}
+
+/* 尊重"减少动态" */
+@media (prefers-reduced-motion: reduce) {
+  .cl-pig__breathe,
+  .cl-bee__float,
+  .cl-hearts i,
+  .cl-puff,
+  .clay-stage[data-scene="hide"] .cl-bee {
+    animation: none !important;
+  }
+}
+
+/* 有了小舞台，hero 里的下滑提示就不需要了 */
+.finale-sky .finale-scroll {
+  display: none;
+}

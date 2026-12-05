@@ -1,0 +1,523 @@
+/* ==========================================================================
+   竖屏手机适配（≤ 560px）
+   目标：整站按手机竖屏排版，所有模块都能完整看到，不被底部导航遮住。
+   ========================================================================== */
+
+@media (max-width: 560px) {
+  /* ---------------- 全局：给底部悬浮导航留出空间 ---------------- */
+  .park-main {
+    padding-bottom: 104px;
+  }
+
+  .park-foot {
+    padding-bottom: 110px;
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+  }
+
+  .top-bar {
+    height: 56px;
+    padding: 0 12px;
+  }
+
+  .top-bar__title {
+    font-size: 16px;
+  }
+
+  /* ---------------- 大门 ---------------- */
+  .gate {
+    padding: 14px 14px 40px;
+    gap: 14px;
+  }
+
+  .gate__artwrap {
+    order: 2;
+  }
+
+  .ticket {
+    padding: 18px 16px;
+    border-radius: 18px;
+  }
+
+  .ticket__name {
+    font-size: 34px;
+  }
+
+  .ticket__row {
+    gap: 10px;
+  }
+
+  .gate-form {
+    width: 100%;
+  }
+
+  .gate-form__input {
+    letter-spacing: 0.4em;
+    font-size: 17px;
+  }
+
+  /* ---------------- 广场 ---------------- */
+  .plaza__title {
+    font-size: clamp(21px, 6.4vw, 26px);
+    line-height: 1.5;
+    padding: 0 4px;
+  }
+
+  .plaza__desc {
+    font-size: 12.5px;
+    line-height: 1.9;
+    padding: 0 6px;
+  }
+
+  /* 引导气泡：小人放上面，文字在下面，别横向挤 */
+  .plaza-top {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .plaza-hint {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .plaza-hint__chars img:first-child {
+    width: 40px;
+  }
+
+  .plaza-hint__chars img:last-child {
+    width: 30px;
+    margin-bottom: 8px;
+  }
+
+  .plaza-hint__bubble {
+    padding: 12px 14px;
+    font-size: 12.5px;
+    line-height: 1.85;
+    border-radius: 16px;
+  }
+
+  .sky-entry {
+    padding: 14px 16px;
+    border-radius: 16px;
+  }
+
+  .plaza-steps {
+    gap: 10px;
+  }
+
+  .plaza-step {
+    padding: 14px 16px;
+  }
+
+  /* 卡片列表：两列改一列，信息不挤 */
+  .zone-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  /* ---------------- 场馆页 ---------------- */
+  .zone-hero {
+    border-radius: 0 0 20px 20px;
+  }
+
+  .zone-body {
+    padding: 16px 0 28px;
+  }
+
+  .zone-section__title {
+    font-size: 20px;
+  }
+
+  /* 灯箱：全屏竖版 */
+  .lightbox {
+    padding: 8px;
+    background: rgba(34, 25, 21, 0.95);
+    backdrop-filter: none;
+  }
+
+  .lightbox__panel {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+    max-height: 94vh;
+    border-radius: 20px;
+  }
+
+  /* 图片单独占一块，绝不和文字叠在一起 */
+  .lightbox__media {
+    max-height: 46vh;
+    background: #1b1310;
+    overflow: hidden;
+  }
+
+  .lightbox__media img,
+  .lightbox__media video {
+    width: 100%;
+    height: auto;
+    max-height: 46vh;
+    object-fit: contain;
+  }
+
+  .lightbox__side {
+    padding: 14px 16px 18px;
+    gap: 10px;
+  }
+
+  /* 照片墙：两列 */
+  .photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  /* ---------------- 摩天轮 / 木马 / 邮筒 / 市集 ---------------- */
+  .ferris-wheel {
+    height: min(78vw, 320px);
+  }
+
+  .carousel-ring {
+    height: min(80vw, 330px);
+  }
+
+  .mail-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .letter__head {
+    padding: 12px 14px;
+  }
+
+  .checklist-row {
+    padding: 10px 12px;
+  }
+
+  /* ---------------- 过山车 ---------------- */
+  .pov {
+    height: min(66vh, 470px);
+    margin: 12px 0 24px;
+    border-radius: 20px;
+  }
+
+  .pov__question {
+    font-size: 21px;
+  }
+
+  .pov__year {
+    font-size: 42px;
+  }
+
+  .pov__note {
+    font-size: 11.5px;
+    padding: 0 20px;
+  }
+
+  .pov__photos {
+    top: 33%;
+    gap: 7px;
+  }
+
+  .pov__photo {
+    width: 27vw;
+    padding: 4px 4px 16px;
+  }
+
+  .pov__photo figcaption {
+    font-size: 8.5px;
+  }
+
+  .pov__arrow {
+    width: 42px;
+    height: 42px;
+  }
+
+  .pov__arrow i {
+    font-size: 9px;
+    bottom: -15px;
+  }
+
+  .pov__pig {
+    width: 26%;
+    left: 6%;
+  }
+
+  .pov__bee {
+    width: 15%;
+    right: 8%;
+  }
+
+  /* ---------------- 烟花广场 ---------------- */
+  .finale-sky {
+    min-height: 460px;
+    padding-bottom: 20px;
+  }
+
+  .finale-title {
+    font-size: 25px;
+    line-height: 1.5;
+    padding: 0 14px;
+  }
+
+  .finale-sub {
+    font-size: 11.5px;
+    letter-spacing: 0.16em;
+  }
+
+  .finale-body {
+    margin-top: -18px;
+    padding: 0 12px 30px;
+  }
+
+  .finale-letter {
+    padding: 22px 18px;
+    border-radius: 18px;
+  }
+
+  .finale-letter__para {
+    font-size: 14.5px;
+    line-height: 2.05;
+  }
+
+  .finale-actions {
+    gap: 8px;
+  }
+
+  .finale-actions .btn {
+    flex: 1 1 46%;
+    justify-content: center;
+    padding: 11px 10px;
+    font-size: 13px;
+  }
+
+  /* 互动气泡：小一点，别挡信 */
+  .pet {
+    width: 190px;
+  }
+
+  .pet__opt {
+    width: 42px;
+    height: 42px;
+    font-size: 9.5px;
+  }
+
+  .pet__auto {
+    width: 42px;
+    height: 42px;
+    font-size: 9.5px;
+  }
+
+  .pet__hub {
+    width: 34px;
+    height: 34px;
+    right: -32px;
+  }
+
+  /* ---------------- 云端 3D ---------------- */
+  .sky-stage {
+    height: calc(100dvh - 56px);
+    min-height: 520px;
+  }
+
+  .sky-head {
+    padding: 10px 12px;
+  }
+
+  .sky-title {
+    font-size: 26px;
+  }
+
+  .sky-modes {
+    gap: 4px;
+  }
+
+  .sky-mode {
+    padding: 7px 10px;
+    font-size: 11px;
+  }
+
+  .pad__head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .pad__title {
+    white-space: nowrap;
+    font-size: 14px;
+  }
+
+  .pad__sub {
+    font-size: 9.5px;
+    line-height: 1.5;
+  }
+
+  .pad {
+    width: 176px;
+    padding: 8px;
+    gap: 6px;
+    bottom: 12px;
+    left: 10px;
+  }
+
+  .pad__chip {
+    font-size: 10.5px;
+    padding: 5px 0;
+  }
+
+  .pad__dpad {
+    grid-template-columns: repeat(3, 30px);
+    grid-template-rows: repeat(3, 30px);
+    gap: 3px;
+  }
+
+  .pad__act {
+    font-size: 10.5px;
+    padding: 7px 0;
+  }
+
+  .pad__hint {
+    display: none;
+  }
+
+  /* ---------------- 后台 ---------------- */
+  .admin-shell {
+    padding: 12px;
+  }
+
+  .admin-tabs {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .admin-tabs button {
+    white-space: nowrap;
+    flex: 0 0 auto;
+    font-size: 12px;
+    padding: 8px 12px;
+  }
+
+  .admin-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-card {
+    padding: 14px;
+    border-radius: 16px;
+  }
+
+  .admin-input,
+  .admin-textarea {
+    font-size: 15px;
+  }
+
+  .admin-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  /* 表格：横向滚动而不是硬挤 */
+  .admin-table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+
+/* 更窄的机型（iPhone SE 等） */
+@media (max-width: 380px) {
+  .plaza__title {
+    font-size: 22px;
+  }
+
+  .pov {
+    height: 58vh;
+  }
+
+  .pet {
+    width: 168px;
+  }
+
+  .pad {
+    width: 158px;
+  }
+}
+
+/* ==========================================================================
+   场馆页头（≤860px）：插画直接放右上角、融进背景，不再有大相框
+   ========================================================================== */
+@media (max-width: 860px) {
+  .zone-hero {
+    display: block;
+    min-height: 0;
+    padding-bottom: 10px;
+  }
+
+  .zone-hero__artwrap {
+    position: absolute;
+    right: 8px;
+    top: 8px;
+    width: clamp(92px, 27vw, 136px);
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    transform: rotate(-2deg);
+    z-index: 3;
+    /* 左边与下边淡出，配合 multiply 把浅色天空吃掉，像直接印在背景上 */
+    -webkit-mask-image:
+      linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, #000 16%, #000 100%),
+      linear-gradient(180deg, #000 0%, #000 58%, rgba(0, 0, 0, 0) 96%);
+    mask-image:
+      linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, #000 16%, #000 100%),
+      linear-gradient(180deg, #000 0%, #000 58%, rgba(0, 0, 0, 0) 96%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+
+  .zone-hero__art {
+    width: 100%;
+    height: auto;
+    max-height: none;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: 50% 56%;
+    border-radius: 0;
+    background: none;
+    display: block;
+    /* 浅色背景乘到奶油底上就等于没了，只剩线条和主体 */
+    mix-blend-mode: multiply;
+  }
+
+  .zone-hero__inner {
+    padding: 10px 14px 6px;
+  }
+
+  .zone-hero__crumb {
+    padding-right: clamp(96px, 28vw, 140px);
+  }
+
+  .zone-hero__title {
+    padding-right: clamp(96px, 28vw, 140px);
+    font-size: clamp(24px, 6.4vw, 30px);
+  }
+
+  .zone-hero__meta {
+    padding-right: clamp(96px, 28vw, 140px);
+  }
+
+  .zone-hero__blurb {
+    margin-top: 6px;
+    padding-right: 0;
+    font-size: 12.5px;
+    line-height: 1.85;
+  }
+
+  /* 页头收紧后，正文跟着往上移 */
+  .zone-body {
+    padding-top: 12px;
+  }
+}
