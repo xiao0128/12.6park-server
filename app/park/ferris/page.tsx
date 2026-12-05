@@ -1,4 +1,5 @@
 import FerrisWheel from "@/components/FerrisWheel";
+import GuestUpload from "@/components/GuestUpload";
 import ZoneHero from "@/components/ZoneHero";
 import { getData } from "@/lib/store";
 import { ZONES } from "@/lib/types";
@@ -15,6 +16,7 @@ export default async function FerrisPage() {
       <ZoneHero zone={zone} note={data.config.zone_notes?.[zone.id]} stat={`${items.length} 张照片`} />
       <div className="zone-body wrap">
         <FerrisWheel items={items} />
+        <GuestUpload zone="ferris" title="你也可以放一张进来" hint="这里本来只收你的照片。你也可以塞一张进来，写一句话。" />
       </div>
     </>
   );

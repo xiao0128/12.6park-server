@@ -1,4 +1,5 @@
 import CoasterCars from "@/components/CoasterCars";
+import GuestUpload from "@/components/GuestUpload";
 import CoasterRide from "@/components/CoasterRide";
 import ZoneHero from "@/components/ZoneHero";
 import { getData } from "@/lib/store";
@@ -43,6 +44,7 @@ export default async function CoasterPage() {
 
         <div id="coaster-gallery">
           <CoasterCars items={items} cabins={cabins} canEdit={admin} initialNotes={cabinNotes} />
+<GuestUpload zone="coaster" title="补一张进车厢" hint="这一年的照片，你也可以补一张进来。" />
         </div>
 
       </div>

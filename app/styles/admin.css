@@ -716,3 +716,29 @@
   gap: 10px;
   flex-wrap: wrap;
 }
+
+/* 新留言到达时，留言标签闪一下 */
+.admin-tab.is-pulse {
+  animation: tab-pulse 0.8s ease 2;
+}
+@keyframes tab-pulse {
+  0%, 100% { background: transparent; }
+  50% { background: rgba(247, 169, 156, 0.45); }
+}
+.admin-tab em {
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #c2543d;
+  color: #fff;
+  font-style: normal;
+  font-size: 11px;
+}
+
+.admin-h2-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}

@@ -30,6 +30,8 @@ export default function AdminPanel({ data }: { data: SiteData }) {
   const [checklist, setChecklist] = useState<ChecklistItem[]>(data.checklist);
   const lastSaved = useRef<string>(JSON.stringify(data.checklist));
   const [autoSavedAt, setAutoSavedAt] = useState<string>("");
+  const [newCount, setNewCount] = useState(0);
+  const [pulse, setPulse] = useState(false);
   const [letters, setLetters] = useState<Letter[]>(data.letters);
   const [toast, setToast] = useState("");
   const [saving, setSaving] = useState(false);
@@ -71,6 +73,69 @@ export default function AdminPanel({ data }: { data: SiteData }) {
     setToast(msg);
     setTimeout(() => setToast(""), 2400);
   }
+
+
+  /* 每 6 秒拉一次最新数据：新留言弹提示，信件实时同步 */
+  useEffect(() => {
+    let alive = true;
+    let first = true;
+    const known = new Set<string>(data.letters.map((l) => l.id));
+
+    const tick = async () => {
+      try {
+        const res = await fetch("/api/admin/content", { cache: "no-store" });
+        if (!res.ok) return;
+        const json = (await res.json()) as {
+          ok: boolean;
+          data?: { letters: typeof data.letters; items: typeof data.items };
+        };
+        if (!alive || !json.ok || !json.data) return;
+
+        /* 新增的访客上传：只追加，不覆盖已有编辑 */
+        const fetchedItems = json.data.items || [];
+        setItems((prev) => {
+          if (fetchedItems.length <= prev.length) return prev;
+          const have = new Set(prev.map((i) => i.id));
+          const added = fetchedItems.filter((i) => !have.has(i.id));
+          if (!added.length) return prev;
+          flash(`有 ${added.length} 张新的访客上传，已放进「照片素材」`);
+          return [...prev, ...added];
+        });
+
+        const incoming = json.data.letters.filter((l) => !known.has(l.id));
+        if (incoming.length) {
+          incoming.forEach((l) => known.add(l.id));
+          setLetters(json.data.letters);
+          const fromHer = incoming.filter((l) => l.direction === "from_her").length;
+          if (!first) {
+            setNewCount((n) => n + fromHer);
+            setPulse(true);
+            setTimeout(() => setPulse(false), 1600);
+            flash(`收到 ${incoming.length} 条新内容，去「留言」看看`);
+            if (
+              typeof Notification !== "undefined" &&
+              Notification.permission === "granted"
+            ) {
+              new Notification("游乐园：收到新留言", {
+                body: String(incoming[0].content || "").slice(0, 40),
+              });
+            }
+          }
+        }
+        first = false;
+      } catch {
+        /* 网络抖动忽略 */
+      }
+    };
+
+    tick();
+    const timer = setInterval(tick, 6000);
+    return () => {
+      alive = false;
+      clearInterval(timer);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   /* 清单改动后自动保存，掉线也不会丢 */
   useEffect(() => {
@@ -350,8 +415,11 @@ export default function AdminPanel({ data }: { data: SiteData }) {
         {TABS.map((t) => (
           <button
             key={t.id}
-            className={`admin-tab ${tab === t.id ? "is-active" : ""}`}
-            onClick={() => setTab(t.id)}
+            className={`admin-tab ${tab === t.id ? "is-active" : ""} ${pulse && t.id === "letters" ? "is-pulse" : ""}`}
+            onClick={() => {
+              setTab(t.id);
+              if (t.id === "letters") setNewCount(0);
+            }}
           >
             {t.label}
             {t.id === "letters" && newFromHer.length ? (
@@ -901,7 +969,22 @@ export default function AdminPanel({ data }: { data: SiteData }) {
 
         {tab === "letters" ? (
           <section className="admin-panel">
-            <h2 className="admin-h2">留言</h2>
+            <div className="admin-h2-row">
+              <h2 className="admin-h2">留言</h2>
+              <button
+                className="mini-btn"
+                onClick={async () => {
+                  if (typeof Notification === "undefined") {
+                    flash("这个浏览器不支持桌面提醒");
+                    return;
+                  }
+                  const p2 = await Notification.requestPermission();
+                  flash(p2 === "granted" ? "桌面提醒已开启，有新留言会弹窗" : "没有开启桌面提醒");
+                }}
+              >
+                开启桌面提醒
+              </button>
+            </div>
             <p className="admin-note">
               她投进邮筒的信都会出现在这里。目前通知通道：
               {config.notify_channel === "backend_only" ? "仅后台可见" : config.notify_channel}。

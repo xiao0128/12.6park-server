@@ -20,6 +20,9 @@ export async function POST(req: Request) {
 
   const file = form.get("file");
   const caption = String(form.get("caption") || "").slice(0, 200).trim();
+  const zoneRaw = String(form.get("zone") || "dessert");
+  const ALLOWED = ["ferris", "coaster", "carousel", "dessert", "market", "mailbox", "finale"];
+  const zone = (ALLOWED.includes(zoneRaw) ? zoneRaw : "dessert") as (typeof ALLOWED)[number];
 
   if (!(file instanceof File)) {
     return NextResponse.json({ ok: false, message: "没有选择图片" }, { status: 400 });
@@ -38,7 +41,7 @@ export async function POST(req: Request) {
   await updateData((d) => {
     d.items.push({
       id: `guest-${Date.now()}`,
-      zone: "dessert",
+      zone,
       type: "image",
       url,
       thumb_url: url,

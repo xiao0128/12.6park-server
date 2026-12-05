@@ -4,7 +4,15 @@ import { useRef, useState } from "react";
 import { IS_STATIC } from "@/lib/static";
 
 /** 甜品站底部：访客也能上传一张自己的照片（需要服务器） */
-export default function GuestUpload() {
+export default function GuestUpload({
+  zone = "dessert",
+  title = "你也可以放一张进来",
+  hint = "这里的东西都是互送的。你也可以塞一张进来，写一句话，他就会看到。",
+}: {
+  zone?: string;
+  title?: string;
+  hint?: string;
+}) {
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
   const [caption, setCaption] = useState("");
@@ -21,6 +29,7 @@ export default function GuestUpload() {
       const fd = new FormData();
       fd.append("file", file);
       fd.append("caption", caption);
+      fd.append("zone", zone);
       const res = await fetch("/api/guest/upload", { method: "POST", body: fd });
       const json = (await res.json()) as { ok: boolean; message?: string };
       if (!res.ok || !json.ok) throw new Error(json.message || "上传失败");
@@ -37,8 +46,8 @@ export default function GuestUpload() {
   return (
     <section className="guest-upload">
       <div className="guest-upload__head">
-        <h3>你也可以放一张进来</h3>
-        <p>这里的东西都是互送的。你也可以塞一张进来，写一句话，他就会看到。</p>
+        <h3>{title}</h3>
+        <p>{hint}</p>
       </div>
 
       {IS_STATIC ? (

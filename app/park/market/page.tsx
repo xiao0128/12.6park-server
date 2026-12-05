@@ -1,4 +1,5 @@
 import MarketBoard from "@/components/MarketBoard";
+import GuestUpload from "@/components/GuestUpload";
 import ZoneHero from "@/components/ZoneHero";
 import { getData } from "@/lib/store";
 import { ZONES } from "@/lib/types";
@@ -18,6 +19,7 @@ export default async function MarketPage() {
       />
       <div className="zone-body wrap">
         <MarketBoard initial={checklist} />
+        <GuestUpload zone="market" title="你也可以放一张" hint="一百件小事之外的照片，也可以放进来。" />
       </div>
     </>
   );
